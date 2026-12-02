@@ -80,9 +80,9 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
 
 <header class="band">
  <div class="wrap">
-  <p class="meta">Hand-over for the IT team · Dr Vidhu Khare · 2 December 2026</p>
-  <h1>One intake for every cancer patient, one follow-up sheet for the breast clinician</h1>
-  <p class="lede">Patients (helped by the nurse) answer everything they can on a single oncology intake. The clinician then works only on the consultation sheet, which imports the intake and, at follow-up, opens the right sections by itself — no choosing between three follow-up forms.</p>
+  <p class="meta">Dr Vidhu Khare · 2 December 2026</p>
+  <h1>Notes for IT team</h1>
+  <p class="lede">Patients (helped by the nurse) answer everything they can on a single oncology intake. The clinician then works only on the consultation sheet, which imports the intake and, at follow-up, opens the right sections by itself.</p>
   <div class="flow" role="img" aria-label="Flow: patient and nurse fill the oncology intake, which is saved and loaded into the breast consultation sheet V3 with New Patient and unified Follow-Up tabs">
    <div class="node intake">
     <div class="who">Waiting area · patient, nurse helps</div>
@@ -111,11 +111,11 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
 
 <section class="band" id="files"><div class="wrap">
  <h2>The files</h2>
- <p>All three are single, offline HTML files (no server, no internet). Data stays on the device unless the user saves and shares the file.</p>
+ <p>These are working prototypes for the IT team to build into CareConsole. Each runs in a browser so the fields, wording and logic can be tried out before the build; storage, user access and records will follow CareConsole.</p>
  <div class="tw"><table class="stack">
   <thead><tr><th>File</th><th>Status</th><th>Used by</th><th>What it does</th></tr></thead>
   <tbody>
-   <tr><td><code>OPD form_breast_v2.html</code><br><span class="opt">GitHub: index.html</span></td><td>Unchanged</td><td>Clinician</td><td>Current form: New Patient, Benign/High-Risk, On Treatment, Follow-Up tabs.</td></tr>
+   <tr><td><code>OPD form_breast_v2.html</code><br><span class="opt">GitHub: index.html</span></td><td>Base form (unchanged)</td><td>Clinician</td><td>The existing breast OPD form the prototypes were built on: New Patient, Benign/High-Risk, On Treatment and Follow-Up tabs.</td></tr>
    <tr><td><code>OPD form_oncology_intake_v1.html</code></td><td>New</td><td>Patient + nurse</td><td>Pan-oncology self-intake with three visit types; saves a re-openable file carrying the answers and a ready-made summary.</td></tr>
    <tr><td><code>OPD form_breast_v3.html</code></td><td>New</td><td>Clinician</td><td>New Patient tab (as v2) + unified smart Follow-Up tab + “Load Intake”. Print includes intake red flags and the detected follow-up status.</td></tr>
   </tbody>
@@ -132,7 +132,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
 
 <section class="band" id="followup"><div class="wrap">
  <h2>Unified follow-up: sections open from two inputs</h2>
- <p>The clinician sets the <b>diagnosis category</b> once (including <b>Under evaluation</b> when reports such as the core biopsy are still awaited) and marks each treatment in the <b>Treatment Log</b> as Not given / Planned / Ongoing / Completed (updated only when something changes). The sheet derives the phase and shows a status banner, e.g. “Endocrine therapy — month 14 · Post-treatment follow-up — year 2 · Arm / lymphoedema check”. Each opened section states why it opened. A “Show all sections” switch overrides the logic.</p>
+ <p>The <b>diagnosis category</b> (including <b>Under evaluation</b> when reports such as the core biopsy are still awaited) and the status of each treatment in the <b>Treatment Log</b> (Not given / Planned / Ongoing / Completed) are either selected by the clinician or picked up from the consultation by <b>Augnito</b>, the ambient AI recorder. They are set once and updated only when something changes. The sheet derives the phase and shows a status banner, e.g. “Endocrine therapy — month 14 · Post-treatment follow-up — year 2 · Arm / lymphoedema check”. Each opened section states why it opened. A “Show all sections” switch overrides the logic.</p>
  <div class="tw"><table class="stack">
   <thead><tr><th>Section</th><th>Opens when</th></tr></thead>
   <tbody id="rules-body"></tbody>
@@ -158,7 +158,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
 </div></section>
 
 <section class="band" id="exchange"><div class="wrap">
- <h2>Data exchange and rules for the HIS build</h2>
+ <h2>Data exchange and rules for the CareConsole build</h2>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Saved intake payload</h3>
@@ -190,7 +190,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
    <p>Age from DOB · BMI = kg/m² · BSA (Mosteller) = √(cm × kg / 3600) · weight change kg and % vs last visit.</p>
   </div>
  </div>
- <div class="note" style="margin-top:14px"><b>For the HIS rebuild:</b> use the named keys above. The consultation sheet still saves by field position (inherited from v2), which breaks if fields are reordered — in the HIS every consultation field should get a stable key the same way. Hidden answers are kept in <code>data</code> but excluded from summary and print; keep or clear them, but never show them.</div>
+ <div class="note" style="margin-top:14px"><b>For the CareConsole build:</b> use the named keys above. The consultation sheet still saves by field position (inherited from v2), which breaks if fields are reordered — in CareConsole every consultation field should get a stable key the same way. Hidden answers are kept in <code>data</code> but excluded from summary and print; keep or clear them, but never show them.</div>
 </div></section>
 
 <section class="band" id="evidence"><div class="wrap">
@@ -210,20 +210,10 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
    <p>The risk-assessment hint inherited from v2 (“NCCN v3.2026 — risk assessment ≥25; Tyrer-Cuzick”) belongs to the separate NCCN Screening/Genetic guidelines and was not re-checked.</p>
    <p><b>CTCAE v6.0</b> is final per NCI; V3 now labels grades “CTCAE v6.0”. Term-level grading criteria were not checked.</p>
   </div>
-  <div class="card"><h3 style="margin-top:0">Not yet checked</h3>
-   <ul>
-    <li>Validated Hindi versions of ESAS-r and the Distress Thermometer (intake is plain English for now)</li>
-    <li>Exact ESAS-r item wording against the instrument</li>
-    <li>ECOG wording — patient-language paraphrase; Oken 1982 has no abstract on PubMed</li>
-    <li>Cardio-oncology monitoring guideline for the echo schedule (retrieval failed)</li>
-    <li>Lymphoedema surveillance method (only a guideline-quality appraisal was read)</li>
-   </ul>
-  </div>
  </div>
 </div></section>
 
 <footer><div class="wrap">
- <p id="verif"></p>
  <p>Created by Dr Vidhu Khare. Test data only was used while building; no patient information is in any file.</p>
 </div></footer>
 
@@ -272,8 +262,6 @@ const DL={ft:['Full text (relevant sections)','d-abs'],abs:['Abstract','d-abs'],
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('rules-body').innerHTML=RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
 document.getElementById('ev-body').innerHTML=EV.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td><code>${esc(e[3])}</code></td><td><span class="depth ${DL[e[4]][1]}">${DL[e[4]][0]}</span></td></tr>`).join('');
-const n=EV.length,abs=EV.filter(e=>e[4]==='abs').length,pg=EV.filter(e=>e[4]==='pg').length,tt=EV.filter(e=>e[4]==='ttl').length;
-document.getElementById('verif').textContent=`✓ ${n} sources · every claim carries an identifier · ${EV.filter(e=>e[4]==='ft').length} full text (relevant sections), ${abs} abstract, ${pg} guideline/registry page, ${tt} title only · intake dictionary: ${FIELDS.length} entries generated from the form file`;
 const tb=document.querySelector('#ft tbody'),q=document.getElementById('q'),vf=document.getElementById('vf'),cnt=document.getElementById('cnt');
 function visOk(show,v){
   if(!v)return true;
