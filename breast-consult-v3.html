@@ -238,6 +238,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <label>Duration of symptoms</label>
       <input type="text" placeholder="e.g. 3 weeks, 2 months">
     </div>
+    <div class="f"><label>History of presenting complaint — clinician notes</label><textarea placeholder="Sequence of events, evaluation so far, nuances not captured by the options"></textarea></div>
   </div>
 
   <!-- LUMP -->
@@ -278,6 +279,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
       </div>
     </div>
+    <div class="f"><label>Lump — clinical notes</label><textarea placeholder="Onset, growth pattern, relation to cycle, prior aspiration, anything not captured above"></textarea></div>
   </div>
 
   <!-- PAIN -->
@@ -298,6 +300,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Relieving factors</label><input type="text" placeholder="e.g. support bra, analgesia"></div>
       <div class="f"><label>Aggravating factors</label><input type="text" placeholder="e.g. movement, palpation"></div>
     </div>
+    <div class="f"><label>Pain — notes</label><textarea placeholder="Pattern, response to treatment tried, red flags"></textarea></div>
   </div>
 
   <!-- NIPPLE DISCHARGE -->
@@ -327,6 +330,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
       </div>
     </div>
+    <div class="f"><label>Discharge — notes</label><textarea placeholder="Duct position (clock), cytology, ductoscopy / galactography, prolactin"></textarea></div>
   </div>
 
   <!-- SKIN / NIPPLE CHANGE -->
@@ -359,6 +363,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
             </div>
             <div class="f"><label>Where performed</label><input type="text"></div>
           </div>
+          <div class="f"><label>Mammogram findings</label><textarea placeholder="Size, site, mass / calcification / distortion, extent of calcification, ACR density, comparison"></textarea></div>
         </div></div>
       </div>
       <div class="f"><label>Previous ultrasound?</label>
@@ -370,6 +375,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
               <select><option value="">—</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A — Low suspicion</option><option>4B — Moderate suspicion</option><option>4C — High suspicion</option><option>5 — Highly malignant</option><option>6 — Known malignancy</option></select>
             </div>
           </div>
+          <div class="f"><label>Ultrasound findings</label><textarea placeholder="Size in 3 planes, clock position, distance from nipple, multifocality, satellite lesions, nodes"></textarea></div>
         </div></div>
       </div>
       <div class="f"><label>Previous MRI breast?</label>
@@ -377,7 +383,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="cond" id="prev-mri"><div class="ci">
           <div class="g2">
             <div class="f"><label>Date</label><input type="date"></div>
-            <div class="f"><label>Key findings</label><input type="text"></div>
+            <div class="f"><label>Key findings</label><textarea placeholder="Extent of enhancement (cm), multifocal / multicentric, contralateral findings, chest wall, nodes"></textarea></div>
           </div>
         </div></div>
       </div>
@@ -387,6 +393,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
           <div class="f"><label>Findings</label>
             <select><option value="">—</option><option>Normal nodes</option><option>Abnormal — biopsy not done</option><option>Abnormal — biopsy done</option></select>
           </div>
+          <div class="f"><label>Node details</label><input type="text" placeholder="Number, size, cortical thickness, level, biopsy result, clip placed"></div>
         </div></div>
       </div>
     </div>
@@ -403,12 +410,18 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="f"><label>Pathological result</label>
           <select><option value="">—</option><option>B1 — Normal / unsatisfactory</option><option>B2 — Benign</option><option>B3 — Uncertain malignant potential (ADH / ALH / LCIS / FEA / papilloma)</option><option>B4 — Suspicious of malignancy</option><option>B5a — DCIS</option><option>B5b — Invasive carcinoma (IDC)</option><option>B5b — Invasive carcinoma (ILC)</option><option>B5b — Invasive carcinoma (other)</option></select>
         </div>
+        <div class="f"><label>Histopathology details</label><textarea placeholder="Subtype, extent of tumour in cores, LVI, DCIS component & grade, TILs, necrosis, calcification correlation, pathologist comments"></textarea></div>
         <div class="sh" style="margin-top:10px">Receptor Status (if invasive / DCIS)</div>
         <div class="rrow">
-          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
+          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option></select></div>
           <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
-          <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (3+)</option><option>Equivocal (2+)</option><option>Negative</option></select></div>
+          <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
           <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
+        </div>
+        <div class="f" style="margin-top:10px"><label>Receptor details</label><input type="text" placeholder="e.g. ER 90% strong, PR 20%, HER2 IHC 2+ / ISH ratio 1.4 not amplified, Ki67 hotspot"><div class="hint">NCCN v9.2026: ER 1–10% = ER-low–positive, behaviour often similar to ER-negative; HER2-low = IHC 1+ or 2+/ISH negative</div></div>
+        <div class="g2" style="margin-top:10px">
+          <div class="f"><label>TILs (%) — TNBC</label><input type="number" min="0" max="100"><div class="hint">ESMO EBC 2026: prognostic in early TNBC [I, B]; PD-L1 not recommended to guide treatment in early TNBC [I, E]</div></div>
+          <div class="f"><label>Gene expression assay (if done)</label><input type="text" placeholder="e.g. Oncotype DX RS 18, MammaPrint low risk"><div class="hint">ESMO EBC 2026: HR+/HER2− with ≤3 positive nodes and uncertain chemotherapy indication [I, B]</div></div>
         </div>
         <div class="g2" style="margin-top:12px">
           <div class="f"><label>Grade</label>
@@ -450,6 +463,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       </div>
       <div class="f" id="lmp0" style="display:none"><label>Last Menstrual Period</label><input type="date"></div>
     </div>
+    <div class="f"><label>Menopausal status — notes / E2 &amp; FSH if uncertain</label><input type="text" placeholder="e.g. amenorrhoea after hysterectomy, E2 / FSH values"></div>
     <div class="cond" id="meno-post0" style="margin-bottom:12px"><div class="ci">
       <div class="g2">
         <div class="f"><label>Age at menopause</label><input type="number" min="30" max="70"></div>
@@ -497,6 +511,16 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         </div></div>
       </div>
     </div>
+    <div class="sh">Pregnancy, Fertility &amp; Sexual Health</div>
+    <p class="hint" style="margin-bottom:10px">NCCN v9.2026 BINV-1: pregnancy test in all patients of childbearing potential; address fertility and sexual health concerns. ESMO EBC 2026: discuss fertility and fertility preservation with younger premenopausal patients before any systemic treatment [V, A]</p>
+    <div class="g2">
+      <div class="f"><label>Pregnancy test</label><select><option value="">—</option><option>Negative</option><option>Positive</option><option>Not done — to order</option><option>Not applicable</option></select></div>
+      <div class="f"><label>Future pregnancy desired?</label>
+        <div class="yn" data-cond="fert0"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
+        <div class="cond" id="fert0"><div class="ci"><div class="f"><label>Fertility preservation referral?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div></div></div>
+      </div>
+    </div>
+    <div class="f"><label>Contraception / sexual health notes</label><input type="text" placeholder="Current contraception, concerns raised, counselling given"></div>
   </div>
 
   <!-- RISK FACTORS -->
@@ -551,7 +575,9 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Male relative with breast cancer?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
       <div class="f"><label>Family history of pancreatic cancer?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="f"><label>Family history details / pedigree</label><textarea placeholder="Relation, maternal / paternal side, cancer type, age at diagnosis, genetic tests in relatives"></textarea></div>
     <div class="sh">Genetic Testing</div>
+    <p class="hint" style="margin-bottom:10px">NCCN v9.2026 BINV-1: genetic counseling and testing if at risk for hereditary breast cancer, TNBC (at any age), or candidate for adjuvant olaparib. ESMO EBC 2026: germline BRCA1/2 testing and counselling per national criteria and for adjuvant olaparib candidates [I, A]</p>
     <div class="g2">
       <div class="f"><label>Germline genetic testing done?</label>
         <div class="yn" data-cond="gtest0"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
@@ -559,6 +585,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
           <div class="f"><label>Result</label>
             <select><option value="">—</option><option>BRCA1 pathogenic variant</option><option>BRCA2 pathogenic variant</option><option>PALB2 / other high-risk mutation</option><option>Moderate-risk variant (CHEK2, ATM)</option><option>Negative</option><option>VUS</option><option>Pending</option></select>
           </div>
+          <div class="f"><label>Test details</label><input type="text" placeholder="Lab, panel / single gene, variant, date"></div>
         </div></div>
       </div>
       <div class="f"><label>Referred for genetic counselling?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
@@ -592,6 +619,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="f"><label>Smoking status</label>
       <select><option value="">—</option><option>Never</option><option>Ex-smoker</option><option>Current smoker</option></select>
     </div>
+    <div class="f"><label>Tobacco (smoked / chewed), alcohol — details</label><input type="text" placeholder="Type, amount, duration"></div>
   </div>
 
   <!-- INVESTIGATIONS ORDERED -->
@@ -601,11 +629,11 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="g2">
       <div class="f"><label>Mammogram</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
       <div class="f"><label>Breast Ultrasound</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
-      <div class="f"><label>Axillary Ultrasound</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      <div class="f"><label>Axillary Ultrasound</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div><div class="hint">NCCN v9.2026: if considering omission of surgical nodal staging (SOUND / INSEMA criteria). ESMO EBC 2026: axillary US recommended for initial staging [V, A]</div></div>
       <div class="f"><label>MRI Breast</label>
         <div class="yn" data-cond="mri-ind0"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
         <div class="cond" id="mri-ind0"><div class="ci"><div class="f"><label>Indication</label>
-          <select><option value="">—</option><option>High-risk screening (≥20% lifetime risk)</option><option>Extent of disease</option><option>Dense breasts / inconclusive imaging</option><option>Implant assessment</option><option>Occult primary</option><option>Other</option></select>
+          <select><option value="">—</option><option>High-risk screening (≥20% lifetime risk)</option><option>Extent of disease</option><option>Dense breasts / inconclusive imaging</option><option>Implant assessment</option><option>Occult primary</option><option>Lobular histology</option><option>Germline BRCA / other PV carrier</option><option>Suspected multifocal / multicentric</option><option>Other</option></select>
         </div></div></div>
       </div>
     </div>
@@ -617,9 +645,9 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       </div>
       <div class="f"><label>FNAC</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
-    <div class="f"><label>Blood / other tests</label><input type="text" placeholder="e.g. FBC, LFTs, tumour markers"></div>
+    <div class="f"><label>Blood / other tests</label><input type="text" placeholder="e.g. CBC, LFT, RFT, ALP, calcium"><div class="hint">ESMO EBC 2026: baseline CBC, liver and renal function, alkaline phosphatase and calcium before surgery and (neo)adjuvant systemic therapy [V, A]</div></div>
     <div class="sh">Metastatic Workup</div>
-    <p class="hint" style="margin-bottom:10px">Indicated for locally advanced (Stage III+) or high clinical suspicion of metastatic disease — NCCN v3.2026; not routinely for early-stage asymptomatic patients</p>
+    <p class="hint" style="margin-bottom:10px">NCCN v9.2026 BINV-1: consider only with signs/symptoms of metastatic disease or clinically high-risk disease; routine systemic staging is not indicated for M0 cancer without systemic symptoms. ESMO EBC 2026: chest/abdominal CT or MRI for clinically node-positive, tumour ≥5 cm, aggressive biology or signs of metastases [III, A]; bone scan in high-risk or inconclusive cases [II, B]; PET-CT can replace CT + bone scan [II, B]</p>
     <div class="g2">
       <div class="f"><label>Bone Scan</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
       <div class="f"><label>CECT Chest / Abdomen / Pelvis</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
@@ -629,6 +657,12 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       </div>
       <div class="f"><label>Liver Ultrasound</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="sh">Baseline Assessments</div>
+    <div class="g2">
+      <div class="f"><label>Distress screen (DT score / concerns)</label><input type="text" placeholder="From intake or today"></div>
+      <div class="f"><label>Baseline lymphoedema screening (arm measurement)?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+    </div>
+    <div class="f"><label>Investigation notes / indications</label><textarea placeholder="Why each test, sequencing, pending results, outside reports to be reviewed"></textarea></div>
   </div>
 
   <!-- PA EXAMINATION -->
@@ -659,6 +693,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
             <div class="f"><label>Skin involvement?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
             <div class="f"><label>Nipple involvement?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
           </div>
+          <div class="f"><label>Lump — examination notes</label><input type="text" placeholder="Shape, other lumps, skin findings, relation to scar, photographs taken"></div>
         </div></div>
       </div>
       <div class="sh">Lymph Nodes</div>
@@ -667,7 +702,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
           <div class="yn" data-cond="ax0"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div>
           <div class="cond" id="ax0"><div class="ci"><div class="f"><label>Characteristics</label>
             <select><option value="">—</option><option>Soft / mobile (likely reactive)</option><option>Firm, discrete</option><option>Hard / matted</option><option>Fixed</option></select>
-          </div></div></div>
+          </div><div class="f"><label>Node details</label><input type="text" placeholder="Number, size, level, matting"></div></div></div>
         </div>
         <div class="f"><label>Supraclavicular nodes palpable?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
       </div>
@@ -752,7 +787,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Diagnosis category</label>
         <select id="fu-dx"><option value="">—</option><option>Benign breast condition</option><option>High-risk lesion (B3)</option><option>DCIS</option><option>Invasive breast cancer</option><option>Metastatic breast cancer</option></select>
       </div>
-      <div class="f"><label>Side</label><select><option value="">—</option><option>Left</option><option>Right</option><option>Bilateral</option></select></div>
+      <div class="f"><label>Side</label><select id="fu-side"><option value="">—</option><option>Left</option><option>Right</option><option>Bilateral</option></select></div>
       <div class="f"><label>Date of diagnosis</label><input type="date" id="fu-dxdate"></div>
     </div>
     <div class="cond" id="fu-lesbox">
@@ -764,19 +799,21 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
           <option>Other</option>
         </select>
       </div>
+      <div class="f"><label>Lesion notes</label><input type="text" placeholder="Size on imaging, biopsy method, concordance, symptoms"></div>
     </div>
     <div class="cond" id="fu-cabox">
       <div class="f"><label>Diagnosis (free text)</label><input type="text" placeholder="e.g. IDC L breast, ypT1cN0, ER+/PR+/HER2−"></div>
       <div class="rrow">
-        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive</option><option>Low (1–10%)</option><option>Negative</option></select></div>
+        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option></select></div>
         <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
-        <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (3+ / ISH+)</option><option>Low (1+ / 2+ ISH−)</option><option>Ultralow</option><option>Negative (0)</option></select></div>
+        <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
         <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
       </div>
       <div class="g2" style="margin-top:12px">
         <div class="f"><label>Stage</label><select><option value="">—</option><option>Stage 0 (DCIS)</option><option>Stage I</option><option>Stage IIA</option><option>Stage IIB</option><option>Stage IIIA</option><option>Stage IIIB</option><option>Stage IIIC</option><option>Stage IV</option></select></div>
         <div class="f"><label>Germline genetic result</label><select><option value="">—</option><option>Not tested</option><option>Pending</option><option>No pathogenic variant</option><option>BRCA1</option><option>BRCA2</option><option>PALB2</option><option>Other pathogenic variant</option><option>VUS only</option></select></div>
       </div>
+      <div class="f"><label>Pathology / receptor notes</label><textarea placeholder="Final pathology (ypT/N, margins, LVI, RCB), receptor % and HER2 IHC/ISH detail, any receptor change on surgical specimen"></textarea></div>
     </div>
   </div>
 
@@ -836,6 +873,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="pills txst" id="st-oth"><button type="button" class="pill" data-s="Not given" onclick="sgl(this)">Not given</button><button type="button" class="pill" data-s="Planned" onclick="sgl(this)">Planned</button><button type="button" class="pill" data-s="Ongoing" onclick="sgl(this)">Ongoing</button><button type="button" class="pill" data-s="Completed" onclick="sgl(this)">Completed</button></div>
       <div class="cond" id="d-oth"><div class="ci"><div class="f"><label>Details</label><input type="text" placeholder="e.g. Olaparib adjuvant; Pembrolizumab; Zoledronic acid 6-monthly"></div></div></div>
     </div>
+    <div class="f"><label>Treatment notes</label><textarea placeholder="Dose modifications, reasons for delay or stopping, trial participation, where treatment was given"></textarea></div>
   </div>
   </div>
 
@@ -860,6 +898,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       </div>
       <div class="f"><label>Referred for genetic counselling?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="f"><label>High-risk lesion notes</label><textarea placeholder="Radiology–pathology concordance, VAE / excision details, patient preference"></textarea></div>
   </div></div>
 
   <!-- ── MODULE: SURVEILLANCE IMAGING ── -->
@@ -876,6 +915,8 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Next imaging due</label><input type="date"></div>
       <div class="f"><label>Compliance</label><select><option value="">—</option><option>Up to date</option><option>Overdue / missed</option><option>First surveillance visit</option></select></div>
     </div>
+    <div class="f"><label>Imaging findings</label><textarea placeholder="Lesion size and descriptors, comparison with previous, recommendation of radiologist"></textarea></div>
+    <div class="hint">NCCN v9.2026 BINV-17: mammography every 12 months, starting ≥6 months after breast-conservation therapy; routine imaging of the reconstructed breast is not indicated after mastectomy. ESMO EBC 2026: annual mammography, possible de-escalation in selected low-risk survivors [I, A]; add US and/or MRI when clinically indicated (equivocal findings, high risk, extremely dense breasts) [IV, C]</div>
   </div></div>
 
   <!-- ── MODULE: ON ACTIVE TREATMENT ── -->
@@ -908,6 +949,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Residual lump size (cm)</label><input type="number" step="0.1"></div>
       <div class="f"><label>Clip / marker in situ?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="f"><label>Response notes</label><textarea placeholder="Size by exam / USG / MRI with dates, change in nodes, clip status"></textarea></div>
     <div class="f"><label>Surgical plan after NACT</label><input type="text" placeholder="e.g. BCS + TAD after cycle 8; surgery date booked"></div>
   </div></div>
 
@@ -915,7 +957,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
   <div class="cond mod" id="mod-endo"><div class="card card-pa">
     <div class="ctitle">Endocrine Therapy Review</div>
     <div class="why" id="why-endo"></div>
-    <p class="hint" style="margin-bottom:12px">ACS/ASCO Survivorship Guideline: monitor adherence to endocrine therapy (PMID 26644543)</p>
+    <p class="hint" style="margin-bottom:12px">ACS/ASCO Survivorship Guideline: monitor adherence to endocrine therapy (PMID 26644543). NCCN v9.2026 BINV-17: on an AI or with treatment-induced ovarian failure — BMD at baseline and periodically; on tamoxifen — age-appropriate gynaecological screening, routine annual pelvic ultrasound not recommended</p>
     <div class="g3">
       <div class="f"><label>Months on therapy</label><input type="text" id="fu-endomonths" readonly style="background:#f5f7f9;color:var(--mut)" title="Auto from start date"></div>
       <div class="f"><label>Adherence</label><select><option value="">—</option><option>Taking regularly</option><option>Occasional missed doses</option><option>Frequent missed doses</option><option>Stopped by patient</option></select></div>
@@ -932,8 +974,10 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
           <div class="f"><label>Date</label><input type="date"></div>
         </div></div></div>
       </div>
-      <div class="f"><label>Bone-modifying agent / calcium + vitamin D?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      <div class="f"><label>Bone-modifying agent / calcium + vitamin D?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div><div class="hint">ESMO EBC 2026: adjuvant bisphosphonates for 3–5 years in postmenopausal or OFS-treated patients, especially high-risk disease or bone loss [I, A]</div></div>
+      <div class="f"><label>Wishes to conceive — temporary interruption of endocrine therapy discussed?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div><div class="hint">ESMO EBC 2026: lower-risk HR+/HER2− — interruption after 18–30 months for up to 2 years to attempt pregnancy [III, A]</div></div>
     </div>
+    <div class="f"><label>Endocrine therapy notes</label><textarea placeholder="Side-effect management, reasons for switch, OFS details, extended therapy discussion"></textarea></div>
     <div class="f"><label>Endocrine plan</label><select><option value="">—</option><option>Continue current agent</option><option>Switch agent (toxicity)</option><option>Extend therapy</option><option>Completed — stop</option><option>Stopped — toxicity / patient choice</option></select></div>
   </div></div>
 
@@ -947,6 +991,8 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Next echo due</label><input type="date"></div>
     </div>
     <div class="f"><label>Cardiac symptoms (dyspnoea, palpitations, oedema)?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+    <div class="f"><label>Cardiac notes</label><textarea placeholder="Echo trend, cardiology opinion, cardioprotective drugs, trastuzumab holds"></textarea></div>
+    <div class="hint">NCCN v9.2026 BINV-17: cardiotoxicity monitoring for patients who received left-sided RT, anthracyclines, or HER2-targeted therapy</div>
   </div></div>
 
   <!-- ── MODULE: ARM / LYMPHOEDEMA ── -->
@@ -965,6 +1011,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Axillary web syndrome / cording?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
       <div class="f"><label>Physiotherapy referral?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="f"><label>Arm / shoulder notes</label><textarea placeholder="Measurements by site, BIS reading, education given, therapy response"></textarea></div>
   </div></div>
 
   <!-- ── MODULE: POST-TREATMENT SURVEILLANCE & SURVIVORSHIP ── -->
@@ -995,6 +1042,15 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       </div>
       <div class="f"><label>Psycho-oncology / support referral?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="sh">Survivorship checklist (NCCN v9.2026 BINV-17)</div>
+    <div class="g2">
+      <div class="f"><label>Family history / genetic testing indications re-reviewed?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      <div class="f"><label>Fertility, contraception &amp; sexual health discussed?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      <div class="f"><label>Lifestyle counselling (activity, diet, alcohol, weight)?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      <div class="f"><label>Survivorship care plan / PCP summary given?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+    </div>
+    <div class="hint" style="margin-bottom:10px">Menopausal hormone therapy is relatively contraindicated in survivors of hormonally mediated cancers (NCCN v9.2026 BINV-17)</div>
+    <div class="f"><label>Survivorship notes</label><textarea placeholder="Symptoms explored, referrals made, patient concerns"></textarea></div>
   </div></div>
 
   <!-- ── MODULE: METASTATIC ── -->
@@ -1011,6 +1067,9 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Palliative / supportive needs</label><div class="pills"><button type="button" class="pill" onclick="pill(this,null)">Pain control</button><button type="button" class="pill" onclick="pill(this,null)">Dyspnoea</button><button type="button" class="pill" onclick="pill(this,null)">Nutrition</button><button type="button" class="pill" onclick="pill(this,null)">Bone health</button><button type="button" class="pill" onclick="pill(this,null)">Psychosocial</button><button type="button" class="pill" onclick="pill(this,null)">Hospice planning</button><button type="button" class="pill" onclick="pill(this,null)">None</button></div></div>
       <div class="f"><label>Goals of care discussed?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
     </div>
+    <div class="f"><label>Biomarker profile</label><input type="text" placeholder="e.g. ESR1, PIK3CA / AKT1 / PTEN, gBRCA, HER2-low, PD-L1 CPS — date and sample (tissue / ctDNA)"></div>
+    <div class="hint" style="margin-bottom:10px">NCCN v9.2026 BINV-18: multigene panel testing (somatic and germline) to identify candidates for targeted therapies</div>
+    <div class="f"><label>Metastatic disease notes</label><textarea placeholder="Restaging details, lesion measurements, treatment history by line, symptoms"></textarea></div>
   </div></div>
 
   <!-- ── EXAMINATION (UNIVERSAL) ── -->
@@ -1059,6 +1118,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="f"><label>Ordered this visit</label>
       <div class="pills"><button type="button" class="pill" onclick="pill(this,null)">Mammogram</button><button type="button" class="pill" onclick="pill(this,null)">Breast USG</button><button type="button" class="pill" onclick="pill(this,null)">Breast MRI</button><button type="button" class="pill" onclick="pill(this,null)">CBC / LFT / RFT</button><button type="button" class="pill" onclick="pill(this,null)">Echocardiogram</button><button type="button" class="pill" onclick="pill(this,null)">DEXA</button><button type="button" class="pill" onclick="pill(this,null)">CECT chest / abdomen</button><button type="button" class="pill" onclick="pill(this,null)">PET-CT</button><button type="button" class="pill" onclick="pill(this,null)">Bone scan</button><button type="button" class="pill" onclick="pill(this,null)">Biopsy</button><button type="button" class="pill" onclick="pill(this,null)">Genetic testing</button><button type="button" class="pill" onclick="pill(this,null)">None</button></div>
     </div>
+    <div class="hint" style="margin-bottom:10px">ESMO EBC 2026: symptom-directed investigations [V, B]; routine ctDNA testing for residual disease or recurrence monitoring not recommended outside trials [V, D]</div>
     <div class="f"><label>Indication for any imaging beyond mammography</label><input type="text" placeholder="Symptom / finding that justifies it"></div>
   </div>
 
@@ -1069,7 +1129,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Disease status</label>
         <select style="border-color:#e0aac0"><option value="">—</option><option>Benign — stable</option><option>No evidence of disease (NED)</option><option>On treatment — responding</option><option>On treatment — stable</option><option>Suspected recurrence / progression — under evaluation</option><option>Confirmed locoregional recurrence</option><option>Confirmed distant metastasis / progression</option><option>New primary</option></select>
       </div>
-      <div class="f"><label>Clinical impression</label><input type="text"></div>
+      <div class="f"><label>Clinical impression</label><textarea placeholder="Overall status and reasoning"></textarea></div>
     </div>
     <div class="sh" style="color:#9c2060;border-color:#f0c0d8">Management</div>
     <div class="f"><label>Management Plan</label><textarea></textarea></div>
@@ -1096,8 +1156,8 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
 
 <footer>
   <strong>Created by Dr Vidhu Khare</strong><br>
-  <div class="cite">NCCN Breast Cancer v3.2026 &amp; Screening v1.2026 · NICE NG12 (2025) &amp; NG101 · ASBrS 2026 · ASBrS High-Risk Lesions 2024 · ASBrS/SBI Fibroepithelial Lesions JAMA Surgery 2025 · ESMO Early BC 2024 &amp; MBC Living Guideline 2025 · ACR BI-RADS v2025 · ASCO Follow-Up JCO &amp; Survivorship 2024 · ACCC Transitions of Care 2024 · BJC Survivorship Review 2025</div>
-  <div class="cite">V3 additions: ASCO Breast Follow-Up (PMID 23129741) · ACS/ASCO Survivorship (PMID 26644543) · CTCAE v6.0 (NCI) · ADH upgrade meta-analysis (PMID 31660803) · FEA (PMID 33778758, 35150124) · Papilloma (PMID 34331160) · Distress Thermometer cut-off (PMID 32040797)</div>
+  <div class="cite">NCCN Breast Cancer v9.2026 (22 Oct 2026) &amp; Screening v1.2026 · NICE NG12 (2025) &amp; NG101 · ASBrS 2026 · ASBrS High-Risk Lesions 2024 · ASBrS/SBI Fibroepithelial Lesions JAMA Surgery 2025 · ESMO Early BC 2026 &amp; MBC Living Guideline 2025 · ACR BI-RADS v2025 · ASCO Follow-Up JCO &amp; Survivorship 2024 · ACCC Transitions of Care 2024 · BJC Survivorship Review 2025</div>
+  <div class="cite">V3 additions: ASCO Breast Follow-Up (PMID 23129741) · ACS/ASCO Survivorship (PMID 26644543) · CTCAE v6.0 (NCI) · ADH upgrade meta-analysis (PMID 31660803) · FEA (PMID 33778758, 35150124) · Papilloma (PMID 34331160) · Distress Thermometer cut-off (PMID 32040797) · NCCN Breast v9.2026 · ESMO Early BC CPG 2026 (Trapani et al., Ann Oncol, doi 10.1016/j.annonc.2026.11.003)</div>
 </footer>
 
 <script>
@@ -1442,7 +1502,7 @@ ${patient?`<p>Patient: ${esc(patient)}</p>`:''}
 <p>Date: ${esc(date)}</p></div>
 ${secHtml}
 <div class="ft">Created by <strong>Dr Vidhu Khare</strong> — Breast Surgical Oncologist &nbsp;|&nbsp;
-NCCN v3.2026 · NICE NG12/NG101 · ASBrS 2026 · ESMO 2024 · ACR BI-RADS v2025 · ASCO 2024</div>
+NCCN v9.2026 · NICE NG12/NG101 · ASBrS 2026 · ESMO 2026 · ACR BI-RADS v2025 · ASCO 2024</div>
 </body></html>`;
 }
 
@@ -1479,7 +1539,8 @@ function fuDetect(){
   const post=cancer&&!met&&!active&&(anyDone||endo);
   const neo=cancer&&on('chemo')&&g('fu-chset')==='Neoadjuvant';
   const anthra=/\b(AC|EC|FEC|CEF|TAC|anthracyclines?|doxorubicin|epirubicin|adriamycin)\b/i.test(g('fu-chreg'));
-  const cardiac=cancer&&(used('her2')||(used('chemo')&&anthra));
+  const leftRT=used('rt')&&/Left|Bilateral/.test(g('fu-side'))&&!/Palliative/.test(g('fu-rtfield'));
+  const cardiac=cancer&&(used('her2')||(used('chemo')&&anthra)||leftRT);
   const axSurg=used('surg')&&/SLNB|TAD|ALND/.test(g('fu-ax'));
   const lymph=cancer&&(axSurg||/nodal/i.test(g('fu-rtfield')));
   const surv=b3||benign||post;
@@ -1490,7 +1551,7 @@ function fuDetect(){
   if(active)why.active='Shown because: on '+activeList.join(', ');
   if(neo)why.neo='Shown because: neoadjuvant chemotherapy ongoing';
   if(endo)why.endo='Shown because: endocrine therapy ongoing';
-  if(cardiac)why.cardiac='Shown because: '+(used('her2')?'HER2-targeted therapy':'anthracycline-containing regimen');
+  if(cardiac)why.cardiac='Shown because: '+[used('her2')&&'HER2-targeted therapy',used('chemo')&&anthra&&'anthracycline-containing regimen',leftRT&&'left-sided radiotherapy'].filter(Boolean).join(', ');
   if(lymph)why.lymph='Shown because: '+(axSurg?'axillary surgery ('+g('fu-ax')+')':'nodal radiotherapy');
   if(post)why.post='Shown because: active treatment completed';
   if(met)why.met='Shown because: metastatic disease';
@@ -1524,8 +1585,12 @@ function fuDetect(){
     :`<span class="dtag dtag-off">${dx&&cancer?'Mark treatment status in the Treatment Log — sections open automatically':'Enter the diagnosis and treatment below — relevant sections open automatically'}</span>`;
   let hint='';
   if(post&&yr){
-    const iv=yr<=3?'every 3–6 months':yr<=5?'every 6–12 months':'annually';
-    hint=`ASCO: history & physical ${iv} in year ${yr}; annual mammography (PMID 23129741)`;
+    if(dx==='DCIS'){
+      hint=`Year ${yr}. NCCN v9.2026 DCIS: history & physical every 6–12 months for 5 years, then annually; mammography annually (first at 6–12 months after RT, or after BCS if no RT)`;
+    }else{
+      const iv=yr<=3?'every 3–6 months':yr<=5?'every 6–12 months':'annually';
+      hint=`Year ${yr}. NCCN v9.2026: history & physical 1–4 times per year as clinically appropriate for 5 years, then annually; mammography every 12 months. ESMO EBC 2026: clinical review every 6 months for 5 years, then annually [I, A]. ASCO: ${iv} in year ${yr} (PMID 23129741)`;
+    }
   }
   document.getElementById('fu-hint').textContent=hint;
   const nh=document.getElementById('fu-nexthint');if(nh)nh.textContent=hint;

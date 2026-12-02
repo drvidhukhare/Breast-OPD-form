@@ -140,7 +140,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
  <h3>Always shown</h3>
  <p>Demographics · detected-status banner · diagnosis category · examination (port/line item only during active treatment) · investigations (reviewed + ordered) · clinician assessment (disease status, plan, MDT, next visit).</p>
  <h3>Calculated</h3>
- <p>Months on endocrine therapy (from start date). Follow-up year (from the latest of surgery date, chemotherapy end, radiotherapy end). Visit-interval hint from ASCO (PMID 23129741): history and physical every 3–6 months in years 1–3, every 6–12 months in years 4–5, annually thereafter; yearly mammography.</p>
+ <p>Months on endocrine therapy (from start date). Follow-up year (from the latest of surgery date, chemotherapy end, radiotherapy end). Visit-interval hint shows the three sources side by side, because they differ: NCCN v9.2026 — history and physical 1–4 times per year for 5 years, then annually (DCIS: every 6–12 months for 5 years); ESMO 2026 — clinical review every 6 months for 5 years, then annually [I, A]; ASCO (PMID 23129741) — every 3–6 months in years 1–3, 6–12 months in years 4–5, annually thereafter.</p>
 </div></section>
 
 <section class="band" id="fields"><div class="wrap">
@@ -195,7 +195,7 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
 
 <section class="band" id="evidence"><div class="wrap">
  <h2>Why each section exists</h2>
- <p>Sources retrieved on 2 December 2026 (PubMed, NCI, NCCN pages). Read depth is shown for each; nothing below was read in full text.</p>
+ <p>Sources retrieved on 2 December 2026 (PubMed, NCI, NCCN and ESMO documents). Read depth is shown for each.</p>
  <div class="tw"><table class="stack">
   <thead><tr><th>Source</th><th>What it supports</th><th>Key finding as published</th><th>ID</th><th>Read depth</th></tr></thead>
   <tbody id="ev-body"></tbody>
@@ -206,8 +206,8 @@ footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut)}
  <h2>Open items before go-live</h2>
  <div class="grid2">
   <div class="card"><h3 style="margin-top:0">Guideline currency</h3>
-   <p><b>ESMO Early Breast Cancer</b> has a new edition (Ann Oncol, Nov 2026, PMID 43085660); the v2/V3 footers still cite ESMO 2024. Content not yet reviewed against the form.</p>
-   <p><b>NCCN Breast</b>: current version could not be confirmed from retrieved pages (Version 2.2026 dated Feb 2026 is reported; a v4.2026 is mentioned by one secondary source). The v2 footer’s “v3.2026” is unverified.</p>
+   <p><b>V3 is now aligned to NCCN Breast v9.2026 (22 Oct 2026) and ESMO Early BC 2026</b> (journal pre-proof) for work-up, receptor categories and follow-up. Where they differ (axillary US at staging, systemic staging triggers, visit frequency), both are shown in the form hints. v2 still cites the older editions.</p>
+   <p>The risk-assessment hint inherited from v2 (“NCCN v3.2026 — risk assessment ≥25; Tyrer-Cuzick”) belongs to the separate NCCN Screening/Genetic guidelines and was not re-checked.</p>
    <p><b>CTCAE v6.0</b> is final per NCI; V3 now labels grades “CTCAE v6.0”. Term-level grading criteria were not checked.</p>
   </div>
   <div class="card"><h3 style="margin-top:0">Not yet checked</h3>
@@ -239,7 +239,7 @@ const RULES=[
  ['Treatment Tolerability (CTCAE v6.0)','Any of chemotherapy, HER2-targeted, CDK4/6 inhibitor, radiotherapy, other systemic = Ongoing'],
  ['Neoadjuvant Response','Chemotherapy Ongoing and setting = Neoadjuvant'],
  ['Endocrine Therapy Review','Endocrine therapy = Ongoing'],
- ['Cardiac Monitoring','HER2-targeted Ongoing/Completed, or chemotherapy regimen text names an anthracycline (AC, EC, FEC, CEF, TAC, doxorubicin, epirubicin, adriamycin)'],
+ ['Cardiac Monitoring','HER2-targeted Ongoing/Completed, chemotherapy regimen text names an anthracycline (AC, EC, FEC, CEF, TAC, doxorubicin, epirubicin, adriamycin), or radiotherapy given with side = Left/Bilateral (NCCN v9.2026 BINV-17)'],
  ['Arm & Shoulder','Surgery with SLNB / TAD / ALND, or radiotherapy field includes nodes'],
  ['Recurrence Screen & Survivorship','Cancer (not metastatic), nothing active except endocrine, and at least one treatment Completed or endocrine Ongoing'],
  ['Metastatic Disease','Diagnosis = Metastatic breast cancer']
@@ -260,14 +260,15 @@ const EV=[
  ['Intraductal papilloma upgrade meta-analysis (Ann Surg Oncol 2021)','B3 card hint','Benign IDP 5.0% (4.4–5.5%); atypical IDP 36.0% (32.7–39.2%)','PMID 34331160','abs'],
  ['CTCAE v6.0 (NCI DCTD)','Toxicity grade label','Released as final; CTEP/DCP studies already on v5.0 continue with v5.0','NCI news + FAQ','pg'],
  ['BCRL prevention guideline appraisal (Int J Nurs Pract 2024)','Arm & shoulder card','Education, individualised exercise and regular surveillance are the main prevention methods across 8 CPGs','PMID 36543600','abs'],
- ['ESMO Early Breast Cancer CPG (Ann Oncol, Nov 2026)','Currency check only','New edition; no abstract, not read','PMID 43085660','ttl']
+ ['ESMO Early Breast Cancer CPG (Trapani et al., Ann Oncol, journal pre-proof, Nov 2026)','Work-up, pathology, follow-up hints in V3','Axillary US for initial staging [V, A]; CT/MRI for cN+, ≥5 cm, aggressive biology or signs of metastases [III, A]; TILs prognostic in early TNBC [I, B]; clinical review every 6 months for 5 years then annually [I, A]; ET interruption for pregnancy after 18–30 months [III, A]','PMID 43085660; doi 10.1016/j.annonc.2026.11.003','ft'],
+ ['NCCN Breast Cancer Version 9.2026 (22 Oct 2026)','Work-up, receptor categories, follow-up hints in V3','BINV-1 work-up (pregnancy test, fertility, distress, axillary US if considering omission of nodal staging); ER-low–positive 1–10%; HER2-low IHC 1+ or 2+/ISH−; BINV-17 surveillance incl. cardiotoxicity monitoring after left-sided RT, anthracyclines or HER2 therapy','NCCN v9.2026','ft']
 ];
-const DL={abs:['Abstract','d-abs'],pg:['Guideline/registry page','d-pg'],ttl:['Title only','d-ttl']};
+const DL={ft:['Full text (relevant sections)','d-abs'],abs:['Abstract','d-abs'],pg:['Guideline/registry page','d-pg'],ttl:['Title only','d-ttl']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('rules-body').innerHTML=RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
 document.getElementById('ev-body').innerHTML=EV.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td><code>${esc(e[3])}</code></td><td><span class="depth ${DL[e[4]][1]}">${DL[e[4]][0]}</span></td></tr>`).join('');
 const n=EV.length,abs=EV.filter(e=>e[4]==='abs').length,pg=EV.filter(e=>e[4]==='pg').length,tt=EV.filter(e=>e[4]==='ttl').length;
-document.getElementById('verif').textContent=`✓ ${n} sources · every claim carries an identifier · 0 full text, ${abs} abstract, ${pg} guideline/registry page, ${tt} title only · intake dictionary: ${FIELDS.length} entries generated from the form file`;
+document.getElementById('verif').textContent=`✓ ${n} sources · every claim carries an identifier · ${EV.filter(e=>e[4]==='ft').length} full text (relevant sections), ${abs} abstract, ${pg} guideline/registry page, ${tt} title only · intake dictionary: ${FIELDS.length} entries generated from the form file`;
 const tb=document.querySelector('#ft tbody'),q=document.getElementById('q'),vf=document.getElementById('vf'),cnt=document.getElementById('cnt');
 function visOk(show,v){
   if(!v)return true;
