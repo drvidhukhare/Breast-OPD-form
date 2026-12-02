@@ -119,6 +119,11 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
 .int-grid .fl{color:var(--no);font-weight:700}
 .pbtn-int{background:rgba(255,220,120,.25);border-color:rgba(255,220,120,.5)}
 #fu-cabox,#fu-lesbox{margin-top:13px}
+.rs-wrap{margin-top:12px}
+.rscore{padding:6px 0;border-bottom:1px dashed var(--bdr)}
+.rscore .f{margin-bottom:8px}
+.rs-out{font-weight:600}
+.rs-out.neg{color:var(--no)}.rs-out.low{color:#b06d00}.rs-out.pos{color:var(--yes)}.rs-out.amb{color:#8a6d00;background:#fff8e6!important}
 </style>
 </head>
 <body>
@@ -415,10 +420,32 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="f"><label>Histopathology details</label><textarea placeholder="Subtype, extent of tumour in cores, LVI, DCIS component & grade, TILs, necrosis, calcification correlation, pathologist comments"></textarea></div>
         <div class="sh" style="margin-top:10px">Receptor Status (if invasive / DCIS)</div>
         <div class="rrow">
-          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option></select></div>
-          <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
+          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
+          <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive (≥1%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
           <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
           <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
+        </div>
+        <div class="ci rs-wrap">
+          <div class="sh" style="margin-top:0">ER / PR scoring — enter whatever the report gives (% and/or Allred)</div>
+          <div class="rscore" data-r="ER">
+            <div class="g4">
+              <div class="f"><label>ER % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
+              <div class="f"><label>ER Allred proportion (0–5)</label><select class="rs-ps"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — &lt;1%</option><option value="2">2 — 1–10%</option><option value="3">3 — 11–33%</option><option value="4">4 — 34–66%</option><option value="5">5 — ≥67%</option></select></div>
+              <div class="f"><label>ER Allred intensity (0–3)</label><select class="rs-is"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — weak</option><option value="2">2 — intermediate</option><option value="3">3 — strong</option></select></div>
+              <div class="f"><label>ER Allred total (0–8)</label><select class="rs-tot"><option value="">—</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+            </div>
+            <div class="f"><label>ER category (ASCO/CAP, derived)</label><input type="text" class="rs-out" readonly placeholder="Fills in from % or Allred score"></div>
+          </div>
+          <div class="rscore" data-r="PR">
+            <div class="g4">
+              <div class="f"><label>PR % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
+              <div class="f"><label>PR Allred proportion (0–5)</label><select class="rs-ps"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — &lt;1%</option><option value="2">2 — 1–10%</option><option value="3">3 — 11–33%</option><option value="4">4 — 34–66%</option><option value="5">5 — ≥67%</option></select></div>
+              <div class="f"><label>PR Allred intensity (0–3)</label><select class="rs-is"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — weak</option><option value="2">2 — intermediate</option><option value="3">3 — strong</option></select></div>
+              <div class="f"><label>PR Allred total (0–8)</label><select class="rs-tot"><option value="">—</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+            </div>
+            <div class="f"><label>PR category (ASCO/CAP, derived)</label><input type="text" class="rs-out" readonly placeholder="Fills in from % or Allred score"></div>
+          </div>
+          <div class="hint">Allred = proportion score (0–5) + intensity score (0–3); proportion bands 0, &lt;1%, 1–10%, 11–33%, 34–66%, ≥67% (PMID 36553102). Allred’s original cut-off was a total &gt;2 (Harvey 1999, PMID 10334533), but ASCO/CAP and NCCN v9.2026 classify by % of nuclei: &lt;1% negative, 1–10% ER-low–positive, &gt;10% positive; PR positive if ≥1% (PMID 31928404). A total of 3–5 alone cannot be placed in these categories — ask for the % or proportion score.</div>
         </div>
         <div class="f" style="margin-top:10px"><label>Receptor details</label><input type="text" placeholder="e.g. ER 90% strong, PR 20%, HER2 IHC 2+ / ISH ratio 1.4 not amplified, Ki67 hotspot"><div class="hint">NCCN v9.2026: ER 1–10% = ER-low–positive, behaviour often similar to ER-negative; HER2-low = IHC 1+ or 2+/ISH negative</div></div>
         <div class="g2" style="margin-top:10px">
@@ -807,10 +834,32 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="cond" id="fu-cabox">
       <div class="f"><label>Diagnosis (free text)</label><input type="text" placeholder="e.g. IDC L breast, ypT1cN0, ER+/PR+/HER2−"></div>
       <div class="rrow">
-        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option></select></div>
-        <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
+        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
+        <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive (≥1%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
         <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
         <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
+      </div>
+      <div class="ci rs-wrap">
+        <div class="sh" style="margin-top:0">ER / PR scoring — enter whatever the report gives (% and/or Allred)</div>
+        <div class="rscore" data-r="ER">
+          <div class="g4">
+            <div class="f"><label>ER % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
+            <div class="f"><label>ER Allred proportion (0–5)</label><select class="rs-ps"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — &lt;1%</option><option value="2">2 — 1–10%</option><option value="3">3 — 11–33%</option><option value="4">4 — 34–66%</option><option value="5">5 — ≥67%</option></select></div>
+            <div class="f"><label>ER Allred intensity (0–3)</label><select class="rs-is"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — weak</option><option value="2">2 — intermediate</option><option value="3">3 — strong</option></select></div>
+            <div class="f"><label>ER Allred total (0–8)</label><select class="rs-tot"><option value="">—</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+          </div>
+          <div class="f"><label>ER category (ASCO/CAP, derived)</label><input type="text" class="rs-out" readonly placeholder="Fills in from % or Allred score"></div>
+        </div>
+        <div class="rscore" data-r="PR">
+          <div class="g4">
+            <div class="f"><label>PR % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
+            <div class="f"><label>PR Allred proportion (0–5)</label><select class="rs-ps"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — &lt;1%</option><option value="2">2 — 1–10%</option><option value="3">3 — 11–33%</option><option value="4">4 — 34–66%</option><option value="5">5 — ≥67%</option></select></div>
+            <div class="f"><label>PR Allred intensity (0–3)</label><select class="rs-is"><option value="">—</option><option value="0">0 — none</option><option value="1">1 — weak</option><option value="2">2 — intermediate</option><option value="3">3 — strong</option></select></div>
+            <div class="f"><label>PR Allred total (0–8)</label><select class="rs-tot"><option value="">—</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+          </div>
+          <div class="f"><label>PR category (ASCO/CAP, derived)</label><input type="text" class="rs-out" readonly placeholder="Fills in from % or Allred score"></div>
+        </div>
+        <div class="hint">Allred = proportion score (0–5) + intensity score (0–3); proportion bands 0, &lt;1%, 1–10%, 11–33%, 34–66%, ≥67% (PMID 36553102). Allred’s original cut-off was a total &gt;2 (Harvey 1999, PMID 10334533), but ASCO/CAP and NCCN v9.2026 classify by % of nuclei: &lt;1% negative, 1–10% ER-low–positive, &gt;10% positive; PR positive if ≥1% (PMID 31928404). A total of 3–5 alone cannot be placed in these categories — ask for the % or proportion score.</div>
       </div>
       <div class="g2" style="margin-top:12px">
         <div class="f"><label>Stage</label><select><option value="">—</option><option>Stage 0 (DCIS)</option><option>Stage I</option><option>Stage IIA</option><option>Stage IIB</option><option>Stage IIIA</option><option>Stage IIIB</option><option>Stage IIIC</option><option>Stage IV</option></select></div>
@@ -1381,7 +1430,7 @@ function restoreState(s){
     const c=ccMap[i];if(c){const el=document.getElementById(c);if(el)el.classList.toggle('show',p.classList.contains('on'));}
   });
   menoChg('meno-sel0','meno-post0','lmp0');
-  renderIntake();fuDetect();
+  renderIntake();fuDetect();rsAll();
 }
 
 function applyDefaults(){
@@ -1472,7 +1521,7 @@ function resetForm(){
   document.querySelectorAll('input[type=checkbox]').forEach(el=>el.checked=false);
   document.querySelectorAll('.yn-y,.yn-n,.nb,.pill').forEach(b=>b.classList.remove('on'));
   document.querySelectorAll('.cond').forEach(c=>c.classList.remove('show'));
-  applyDefaults();renderIntake();fuDetect();sw(0);
+  applyDefaults();renderIntake();fuDetect();rsAll();sw(0);
 }
 
 // ── SMART PRINT ──────────────────────────────────────────────
@@ -1792,6 +1841,30 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(p1){p1.addEventListener('change',fuDetect);p1.addEventListener('input',fuDetect);}
   renderIntake();fuDetect();
 });
+
+// ── ER / PR SCORING: derive ASCO/CAP category from % or Allred ──
+function rsCalc(b){
+  const r=b.dataset.r,q=c=>b.querySelector('.'+c);
+  const pct=q('rs-pct').value,ps=q('rs-ps').value,is=q('rs-is').value,tot=q('rs-tot'),out=q('rs-out');
+  if(ps!==''&&is!==''){const t=(+ps)+(+is);if(t!==1&&!(+ps===0&&+is>0)&&!(+ps>0&&+is===0))tot.value=String(t);}
+  let band='',src='';
+  if(pct!==''){const p=+pct;band=p<1?'neg':(p<=10?'low':'pos');src=p+'%';}
+  else if(ps!==''){band=+ps<=1?'neg':(+ps===2?'low':'pos');src='Allred proportion score '+ps;}
+  else if(tot.value!==''){const t=+tot.value;src='Allred total '+t;
+    if(r==='ER')band=t<=2?'neg':(t>=6?'pos':'amb');else band=t<=2?'neg':(t>=5?'pos':'amb');}
+  if(r==='PR'&&band==='low')band='pos';
+  let warn='';
+  if(pct!==''&&ps!==''){const p=+pct,b2=+ps;const exp=p===0?0:p<1?1:p<=10?2:p<=33?3:p<=66?4:5;if(exp!==b2)warn=' — check: % and proportion score disagree';}
+  if(ps!==''&&is!==''&&((+ps===0)!==(+is===0)))warn+=' — check: proportion and intensity scores inconsistent';
+  const L={ER:{neg:'ER-negative (<1%)',low:'ER-low–positive (1–10%)',pos:'ER-positive (>10%)',amb:'Not classifiable from total alone — ask for % or proportion score'},
+           PR:{neg:'PR-negative (<1%)',pos:'PR-positive (≥1%)',amb:'Not classifiable from total alone — ask for % or proportion score'}}[r];
+  out.value=band?L[band]+' — from '+src+warn:'';
+  out.className='rs-out'+(band?' '+band:'');
+}
+function rsAll(){document.querySelectorAll('.rscore').forEach(rsCalc);}
+document.addEventListener('change',e=>{const b=e.target.closest&&e.target.closest('.rscore');if(b)rsCalc(b);});
+document.addEventListener('input',e=>{const b=e.target.closest&&e.target.closest('.rscore');if(b)rsCalc(b);});
+document.addEventListener('DOMContentLoaded',rsAll);
 </script>
 </body>
 </html>
