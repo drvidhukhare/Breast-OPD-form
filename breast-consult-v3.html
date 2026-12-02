@@ -420,13 +420,13 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
         <div class="f"><label>Histopathology details</label><textarea placeholder="Subtype, extent of tumour in cores, LVI, DCIS component & grade, TILs, necrosis, calcification correlation, pathologist comments"></textarea></div>
         <div class="sh" style="margin-top:10px">Receptor Status (if invasive / DCIS)</div>
         <div class="rrow">
-          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
-          <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive (≥1%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
+          <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
+          <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
           <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
           <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
         </div>
         <div class="ci rs-wrap">
-          <div class="sh" style="margin-top:0">ER / PR scoring — enter % and/or Allred total, as reported</div>
+          <div class="sh" style="margin-top:0">Optional — % and / or Allred total, if reported (fills ER / PR above)</div>
           <div class="rscore" data-r="ER">
             <div class="g2">
               <div class="f"><label>ER % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
@@ -830,13 +830,13 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="cond" id="fu-cabox">
       <div class="f"><label>Diagnosis (free text)</label><input type="text" placeholder="e.g. IDC L breast, ypT1cN0, ER+/PR+/HER2−"></div>
       <div class="rrow">
-        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive (&gt;10%)</option><option>Low positive (1–10%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
-        <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive (≥1%)</option><option>Negative (&lt;1%)</option><option>Allred score only — see scoring</option></select></div>
+        <div class="ritem f"><label>ER</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
+        <div class="ritem f"><label>PR</label><select><option value="">—</option><option>Positive</option><option>Negative</option></select></div>
         <div class="ritem f"><label>HER2</label><select><option value="">—</option><option>Positive (IHC 3+ / ISH+)</option><option>Equivocal (IHC 2+) — ISH pending</option><option>Low (IHC 1+ or 2+/ISH−)</option><option>IHC 0 / ultralow</option><option>Negative (not specified)</option></select></div>
         <div class="ritem f"><label>Ki67 (%)</label><input type="number" min="0" max="100"></div>
       </div>
       <div class="ci rs-wrap">
-        <div class="sh" style="margin-top:0">ER / PR scoring — enter % and/or Allred total, as reported</div>
+        <div class="sh" style="margin-top:0">Optional — % and / or Allred total, if reported (fills ER / PR above)</div>
         <div class="rscore" data-r="ER">
           <div class="g2">
             <div class="f"><label>ER % nuclei positive</label><input type="number" class="rs-pct" min="0" max="100" step="0.1"></div>
@@ -865,102 +865,78 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
   <div class="cond mod" id="mod-wu"><div class="card card-pa">
     <div class="ctitle">Work-up Status</div>
     <div class="why" id="why-wu"></div>
-    <p class="hint" style="margin-bottom:8px">Mark each test once; add the result when it arrives. Awaited tests are listed in the status banner.</p>
+    <p class="hint" style="margin-bottom:8px">Mark each test once. When a report arrives, mark it Available and enter it with the same detail as the New Patient sheet. Awaited tests are listed in the status banner.</p>
     <div class="txrow f"><label>Mammogram</label>
       <div class="pills txst" id="wu-mammo"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-mammo"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-mammo"><div class="ci">
+        <div class="g3"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Where</label><input type="text"></div><div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A — Low suspicion</option><option>4B — Moderate suspicion</option><option>4C — High suspicion</option><option>5 — Highly suggestive</option><option>6 — Known malignancy</option></select></div></div><div class="f"><label>Breast density</label><select><option value="">—</option><option>A — Almost entirely fatty</option><option>B — Scattered fibroglandular</option><option>C — Heterogeneously dense</option><option>D — Extremely dense</option></select></div><div class="f"><label>Mammogram findings</label><textarea placeholder="Size, site, mass / calcification / distortion, extent of calcification, comparison"></textarea></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Breast ultrasound</label>
       <div class="pills txst" id="wu-usg"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-usg"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-usg"><div class="ci">
+        <div class="g3"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Where</label><input type="text"></div><div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A — Low suspicion</option><option>4B — Moderate suspicion</option><option>4C — High suspicion</option><option>5 — Highly suggestive</option><option>6 — Known malignancy</option></select></div></div><div class="f"><label>Ultrasound findings</label><textarea placeholder="Size in 3 planes, clock position, distance from nipple, multifocality, satellite lesions"></textarea></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Axillary ultrasound</label>
       <div class="pills txst" id="wu-axusg"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-axusg"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-axusg"><div class="ci">
+        <div class="g2"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Findings</label><select><option value="">—</option><option>Normal nodes</option><option>Abnormal — biopsy not done</option><option>Abnormal — biopsy done</option></select></div></div><div class="f"><label>Node details</label><input type="text" placeholder="Number, size, cortical thickness, level, clip placed"></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Breast MRI</label>
       <div class="pills txst" id="wu-mri"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-mri"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-mri"><div class="ci">
+        <div class="g3"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Where</label><input type="text"></div><div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A — Low suspicion</option><option>4B — Moderate suspicion</option><option>4C — High suspicion</option><option>5 — Highly suggestive</option><option>6 — Known malignancy</option></select></div></div><div class="f"><label>MRI findings</label><textarea placeholder="Extent of enhancement (cm), multifocal / multicentric, contralateral findings, chest wall, nodes"></textarea></div>
+      </div></div>
     </div>
-    <div class="txrow f"><label>Core biopsy / VAB</label>
+    <div class="txrow f"><label>Biopsy (core / VAB / FNAC / excision)</label>
       <div class="pills txst" id="wu-cnb"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-cnb"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>B category</label><select><option value="">—</option><option>B1</option><option>B2 — Benign</option><option>B3 — Uncertain malignant potential</option><option>B4 — Suspicious</option><option>B5a — DCIS</option><option>B5b — Invasive</option></select></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-cnb"><div class="ci">
+        <div class="g3"><div class="f"><label>Biopsy type</label><select><option value="">—</option><option>Core needle biopsy (CNB)</option><option>Vacuum-assisted biopsy (VAB)</option><option>FNAC</option><option>Excision biopsy</option></select></div><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Grade</label><select><option value="">—</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option></select></div></div><div class="f"><label>Pathological result</label><select><option value="">—</option><option>B1 — Normal / unsatisfactory</option><option>B2 — Benign</option><option>B3 — Uncertain malignant potential (ADH / ALH / LCIS / FEA / papilloma)</option><option>B4 — Suspicious of malignancy</option><option>B5a — DCIS</option><option>B5b — Invasive carcinoma (IDC)</option><option>B5b — Invasive carcinoma (ILC)</option><option>B5b — Invasive carcinoma (other)</option></select></div><div class="f"><label>Histopathology details</label><textarea placeholder="Subtype, extent of tumour in cores, LVI, DCIS component & grade, TILs, necrosis, calcification correlation, pathologist comments"></textarea></div><div class="f"><label>Slides / blocks available for review?</label><div class="yn"><button type="button" class="yn-y" onclick="ynt(this)">Yes</button><button type="button" class="yn-n" onclick="ynt(this)">No</button></div></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>ER / PR / HER2 / Ki67</label>
       <div class="pills txst" id="wu-rec"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-rec"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-rec"><div class="ci">
+        <div class="hint">Enter the results in the Diagnosis card → receptors (they carry forward to later visits).</div><div class="f"><label>Date (done / expected)</label><input type="date"></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Axillary node FNAC / biopsy</label>
       <div class="pills txst" id="wu-node"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-node"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-node"><div class="ci">
+        <div class="g2"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Result</label><select><option value="">—</option><option>Positive for metastasis</option><option>Negative</option><option>Inadequate / non-diagnostic</option></select></div></div><div class="f"><label>Details</label><input type="text" placeholder="Node sampled, clip placed, cytology / histology comment"></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Staging scans (CT / PET-CT / bone scan)</label>
       <div class="pills txst" id="wu-stage"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-stage"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-stage"><div class="ci">
+        <div class="g3"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Modality</label><select><option value="">—</option><option>CECT chest / abdomen / pelvis</option><option>PET-CT</option><option>Bone scan</option><option>MRI</option><option>Other</option></select></div><div class="f"><label>Result</label><select><option value="">—</option><option>No distant metastasis</option><option>Equivocal — needs work-up</option><option>Metastatic disease</option></select></div></div><div class="f"><label>Staging findings</label><textarea placeholder="Sites, sizes, incidental findings, recommendation"></textarea></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Blood tests</label>
       <div class="pills txst" id="wu-blood"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-blood"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-blood"><div class="ci">
+        <div class="g2"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Results</label><input type="text" placeholder="CBC, LFT, RFT, ALP, calcium — abnormal values"></div></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Echocardiogram</label>
       <div class="pills txst" id="wu-echo"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-echo"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-echo"><div class="ci">
+        <div class="g2"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>LVEF (%)</label><input type="number" min="0" max="90"></div></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Germline genetic test</label>
       <div class="pills txst" id="wu-gen"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-gen"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-gen"><div class="ci">
+        <div class="hint">Enter the result in the Diagnosis card → germline genetic result.</div><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Test details</label><input type="text" placeholder="Lab, panel / single gene, variant"></div>
+      </div></div>
     </div>
     <div class="txrow f"><label>Other</label>
       <div class="pills txst" id="wu-oth"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
-      <div class="cond" id="wd-oth"><div class="ci"><div class="g3">
-        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
-        <div class="f"><label>Where</label><input type="text"></div>
-        <div class="f"><label>Result / key finding</label><input type="text"></div>
-      </div></div></div>
+      <div class="cond" id="wd-oth"><div class="ci">
+        <div class="g3"><div class="f"><label>Date (done / expected)</label><input type="date"></div><div class="f"><label>Test</label><input type="text"></div><div class="f"><label>Result</label><input type="text"></div></div>
+      </div></div>
     </div>
     <div class="f" style="margin-top:12px"><label>Provisional impression</label><textarea placeholder="e.g. L breast mass, BI-RADS 5 on mammogram and USG — likely carcinoma, awaiting core biopsy"></textarea></div>
     <div class="g2">
@@ -1689,7 +1665,7 @@ function fuDetect(){
   Object.keys(WU).forEach(k=>{const v=wus(k);showEl('wd-'+k,(v&&v!=='Not needed')||all);});
   const awaited=Object.keys(WU).filter(k=>wus(k)==='Awaited').map(k=>WU[k]);
   const wu=evalu||pendYes;
-  showEl('fu-lesbox',b3||benign||all); showEl('fu-cabox',cancer||all); showEl('fu-txlog',cancer||all);
+  showEl('fu-lesbox',b3||benign||all); showEl('fu-cabox',cancer||evalu||all); showEl('fu-txlog',cancer||all);
   ['surg','chemo','her2','endo','cdk','rt','oth'].forEach(m=>{const s=stv(m);showEl('d-'+m,(s&&s!=='Not given')||all);});
   const on=m=>stv(m)==='Ongoing', used=m=>['Ongoing','Completed'].includes(stv(m));
   const activeList=[['chemo','chemotherapy'],['her2','HER2-targeted therapy'],['cdk','CDK4/6 inhibitor'],['rt','radiotherapy'],['oth','other systemic therapy']].filter(([m])=>on(m)).map(x=>x[1]);
@@ -1851,6 +1827,12 @@ function rsCalc(b){
     if(opts.length===1){text=L[opts[0]]+' — from Allred total '+tot;cls=opts[0];}
     else{text='Allred '+tot+'/8: could be '+opts.map(o=>S[o]).join(' or ')+' by ASCO/CAP — add % if reported';cls='amb';}}
   out.value=text;out.className='rs-out'+(cls?' '+cls:'');
+  // fill the Positive / Negative dropdown when it is empty and the result is unambiguous
+  if(cls&&cls!=='amb'){const w=b.closest('.rs-wrap'),rr=w&&w.previousElementSibling;
+    if(rr){const it=[...rr.querySelectorAll('.ritem')].find(x=>{const l=x.querySelector('label');return l&&l.textContent.trim()===r;});
+      const sel=it&&it.querySelector('select');const want=cls==='neg'?'Negative':'Positive';
+      if(sel&&!sel.value)sel.value=want;
+      else if(sel&&sel.value!==want){out.value+=' — check: dropdown says '+sel.value;out.className='rs-out amb';}}}
 }
 function rsAll(){document.querySelectorAll('.rscore').forEach(rsCalc);}
 document.addEventListener('change',e=>{const b=e.target.closest&&e.target.closest('.rscore');if(b)rsCalc(b);});
