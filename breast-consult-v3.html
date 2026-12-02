@@ -102,7 +102,9 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
 .txrow{padding:10px 0;border-bottom:1px dashed var(--bdr);margin-bottom:0!important}
 .txrow:last-child{border-bottom:none}
 .txst .pill{padding:5px 12px}
-.txst .pill.on[data-s="Not given"]{background:#8a9aaa;border-color:#8a9aaa}
+.txst .pill.on[data-s="Not given"],.txst .pill.on[data-s="Not needed"]{background:#8a9aaa;border-color:#8a9aaa}
+.txst .pill.on[data-s="Awaited"]{background:#c9a227;border-color:#c9a227}
+.txst .pill.on[data-s="Available"]{background:var(--yes);border-color:var(--yes)}
 .txst .pill.on[data-s="Planned"]{background:#c9a227;border-color:#c9a227}
 .txst .pill.on[data-s="Ongoing"]{background:var(--acc);border-color:var(--acc)}
 .txst .pill.on[data-s="Completed"]{background:var(--yes);border-color:var(--yes)}
@@ -785,11 +787,12 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="ctitle">Diagnosis</div>
     <div class="g3">
       <div class="f"><label>Diagnosis category</label>
-        <select id="fu-dx"><option value="">—</option><option>Benign breast condition</option><option>High-risk lesion (B3)</option><option>DCIS</option><option>Invasive breast cancer</option><option>Metastatic breast cancer</option></select>
+        <select id="fu-dx"><option value="">—</option><option>Under evaluation — work-up in progress</option><option>Benign breast condition</option><option>High-risk lesion (B3)</option><option>DCIS</option><option>Invasive breast cancer</option><option>Metastatic breast cancer</option></select>
       </div>
       <div class="f"><label>Side</label><select id="fu-side"><option value="">—</option><option>Left</option><option>Right</option><option>Bilateral</option></select></div>
       <div class="f"><label>Date of diagnosis</label><input type="date" id="fu-dxdate"></div>
     </div>
+    <div class="cond" id="fu-pendbox"><div class="f" style="margin-top:12px"><label>Any reports still awaited?</label><div class="yn" id="fu-pend"><button type="button" class="yn-y" onclick="ynt(this);fuDetect()">Yes</button><button type="button" class="yn-n" onclick="ynt(this);fuDetect()">No</button></div></div></div>
     <div class="cond" id="fu-lesbox">
       <div class="f"><label>Lesion</label>
         <select><option value="">—</option>
@@ -816,6 +819,114 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
       <div class="f"><label>Pathology / receptor notes</label><textarea placeholder="Final pathology (ypT/N, margins, LVI, RCB), receptor % and HER2 IHC/ISH detail, any receptor change on surgical specimen"></textarea></div>
     </div>
   </div>
+
+  <!-- ── MODULE: WORK-UP STATUS ── -->
+  <div class="cond mod" id="mod-wu"><div class="card card-pa">
+    <div class="ctitle">Work-up Status</div>
+    <div class="why" id="why-wu"></div>
+    <p class="hint" style="margin-bottom:8px">Mark each test once; add the result when it arrives. Awaited tests are listed in the status banner.</p>
+    <div class="txrow f"><label>Mammogram</label>
+      <div class="pills txst" id="wu-mammo"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-mammo"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Breast ultrasound</label>
+      <div class="pills txst" id="wu-usg"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-usg"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Axillary ultrasound</label>
+      <div class="pills txst" id="wu-axusg"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-axusg"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Breast MRI</label>
+      <div class="pills txst" id="wu-mri"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-mri"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>BI-RADS</label><select><option value="">—</option><option>0 — Incomplete</option><option>1 — Negative</option><option>2 — Benign</option><option>3 — Probably benign</option><option>4A</option><option>4B</option><option>4C</option><option>5</option><option>6 — Known malignancy</option></select></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Core biopsy / VAB</label>
+      <div class="pills txst" id="wu-cnb"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-cnb"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>B category</label><select><option value="">—</option><option>B1</option><option>B2 — Benign</option><option>B3 — Uncertain malignant potential</option><option>B4 — Suspicious</option><option>B5a — DCIS</option><option>B5b — Invasive</option></select></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>ER / PR / HER2 / Ki67</label>
+      <div class="pills txst" id="wu-rec"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-rec"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Axillary node FNAC / biopsy</label>
+      <div class="pills txst" id="wu-node"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-node"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Staging scans (CT / PET-CT / bone scan)</label>
+      <div class="pills txst" id="wu-stage"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-stage"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Blood tests</label>
+      <div class="pills txst" id="wu-blood"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-blood"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Echocardiogram</label>
+      <div class="pills txst" id="wu-echo"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-echo"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Germline genetic test</label>
+      <div class="pills txst" id="wu-gen"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-gen"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="txrow f"><label>Other</label>
+      <div class="pills txst" id="wu-oth"><button type="button" class="pill" data-s="Not needed" onclick="sgl(this)">Not needed</button><button type="button" class="pill" data-s="Awaited" onclick="sgl(this)">Awaited</button><button type="button" class="pill" data-s="Available" onclick="sgl(this)">Available</button></div>
+      <div class="cond" id="wd-oth"><div class="ci"><div class="g3">
+        <div class="f"><label>Date (done / expected)</label><input type="date"></div>
+        <div class="f"><label>Where</label><input type="text"></div>
+        <div class="f"><label>Result / key finding</label><input type="text"></div>
+      </div></div></div>
+    </div>
+    <div class="f" style="margin-top:12px"><label>Provisional impression</label><textarea placeholder="e.g. L breast mass, BI-RADS 5 on mammogram and USG — likely carcinoma, awaiting core biopsy"></textarea></div>
+    <div class="g2">
+      <div class="f"><label>Plan until reports arrive</label><select><option value="">—</option><option>Review with pending reports</option><option>Biopsy to be done</option><option>Further imaging needed</option><option>Pathology review / second opinion requested</option><option>Await MDT discussion</option><option>Other</option></select></div>
+      <div class="f"><label>Review date</label><input type="date"></div>
+    </div>
+  </div></div>
 
   <!-- TREATMENT LOG — drives auto-detect -->
   <div class="cond" id="fu-txlog">
@@ -1127,7 +1238,7 @@ footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
     <div class="ctitle-clin">🩺 Clinician Assessment</div>
     <div class="g2">
       <div class="f"><label>Disease status</label>
-        <select style="border-color:#e0aac0"><option value="">—</option><option>Benign — stable</option><option>No evidence of disease (NED)</option><option>On treatment — responding</option><option>On treatment — stable</option><option>Suspected recurrence / progression — under evaluation</option><option>Confirmed locoregional recurrence</option><option>Confirmed distant metastasis / progression</option><option>New primary</option></select>
+        <select style="border-color:#e0aac0"><option value="">—</option><option>Under evaluation — awaiting reports</option><option>Benign — stable</option><option>No evidence of disease (NED)</option><option>On treatment — responding</option><option>On treatment — stable</option><option>Suspected recurrence / progression — under evaluation</option><option>Confirmed locoregional recurrence</option><option>Confirmed distant metastasis / progression</option><option>New primary</option></select>
       </div>
       <div class="f"><label>Clinical impression</label><textarea placeholder="Overall status and reasoning"></textarea></div>
     </div>
@@ -1529,6 +1640,14 @@ function fuDetect(){
   const all=allEl.checked, dx=g('fu-dx');
   const cancer=/DCIS|Invasive|Metastatic/.test(dx), met=/Metastatic/.test(dx);
   const b3=dx==='High-risk lesion (B3)', benign=dx==='Benign breast condition';
+  const evalu=dx.startsWith('Under evaluation');
+  const pb=document.querySelector('#fu-pend .on'), pendYes=!!(pb&&pb.classList.contains('yn-y'));
+  showEl('fu-pendbox',(dx&&!evalu)||all);
+  const WU={mammo:'Mammogram',usg:'Breast USG',axusg:'Axillary USG',mri:'Breast MRI',cnb:'Core biopsy',rec:'Receptors',node:'Node FNAC/biopsy',stage:'Staging scans',blood:'Bloods',echo:'Echo',gen:'Genetic test',oth:'Other'};
+  const wus=k=>{const b=document.querySelector('#wu-'+k+' .pill.on');return b?b.textContent.trim():'';};
+  Object.keys(WU).forEach(k=>{const v=wus(k);showEl('wd-'+k,(v&&v!=='Not needed')||all);});
+  const awaited=Object.keys(WU).filter(k=>wus(k)==='Awaited').map(k=>WU[k]);
+  const wu=evalu||pendYes;
   showEl('fu-lesbox',b3||benign||all); showEl('fu-cabox',cancer||all); showEl('fu-txlog',cancer||all);
   ['surg','chemo','her2','endo','cdk','rt','oth'].forEach(m=>{const s=stv(m);showEl('d-'+m,(s&&s!=='Not given')||all);});
   const on=m=>stv(m)==='Ongoing', used=m=>['Ongoing','Completed'].includes(stv(m));
@@ -1546,6 +1665,7 @@ function fuDetect(){
   const surv=b3||benign||post;
 
   const why={};
+  if(wu)why.wu='Shown because: '+(evalu?'diagnosis not yet established':'reports awaited');
   if(b3)why.b3='Shown because: diagnosis is a high-risk (B3) lesion';
   if(surv)why.surv='Shown because: '+(post?'post-treatment surveillance':'benign / high-risk lesion surveillance');
   if(active)why.active='Shown because: on '+activeList.join(', ');
@@ -1555,7 +1675,7 @@ function fuDetect(){
   if(lymph)why.lymph='Shown because: '+(axSurg?'axillary surgery ('+g('fu-ax')+')':'nodal radiotherapy');
   if(post)why.post='Shown because: active treatment completed';
   if(met)why.met='Shown because: metastatic disease';
-  ['b3','surv','active','neo','endo','cardiac','lymph','post','met'].forEach(k=>{
+  ['wu','b3','surv','active','neo','endo','cardiac','lymph','post','met'].forEach(k=>{
     showEl('mod-'+k,why[k]||all);
     const w=document.getElementById('why-'+k);if(w)w.textContent=why[k]||(all?'Shown manually (all sections)':'');
   });
@@ -1571,6 +1691,8 @@ function fuDetect(){
   const yr=(refM!=null&&refM>=0)?Math.floor(refM/12)+1:null;
 
   const tags=[];
+  if(evalu)tags.push(['Under evaluation — work-up in progress','warn']);
+  if(wu&&awaited.length)tags.push(['Awaited: '+awaited.join(', '),'warn']);
   if(benign)tags.push(['Benign — surveillance','']);
   if(b3)tags.push(['High-risk lesion — surveillance','']);
   if(met)tags.push(['Metastatic disease','warn']);
