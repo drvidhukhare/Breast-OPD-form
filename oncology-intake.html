@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oncology Patient Intake — Dr Vidhu Khare</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#1a4a5c;--pm:#256a82;--pl:#e6f2f7;
+  --acc:#c9623f;--yes:#2e7d4f;--yesbg:#eaf5ee;
+  --no:#b83232;--nobg:#fdecea;
+  --bg:#f0f4f7;--card:#fff;--bdr:#dce4ec;
+  --txt:#1c2b35;--mut:#5f7585;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.55;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#1a4a5c,#1e6a84);color:#fff;padding:16px 18px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hdr h1{font-size:17px;font-weight:700}
+.hdr-sub{font-size:11.5px;opacity:.7;margin-top:2px}
+.hdr-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap;font-family:inherit}
+.pbtn:hover{background:rgba(255,255,255,.28)}
+.pbtn-reset{background:rgba(255,100,80,.25);border-color:rgba(255,150,130,.4)}
+.vchip{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 11px}
+.panels{max-width:860px;margin:0 auto;padding:16px}
+.intro{background:#fff8e6;border:1.5px solid #e6c84a;border-radius:10px;padding:11px 14px;font-size:13px;color:#6b5200;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bdr);border-left:3px solid var(--p);border-radius:12px;padding:18px;margin-bottom:14px}
+.ctitle{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--p);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--pl)}
+.f{margin-bottom:13px}.f:last-child{margin-bottom:0}
+.f>label{display:block;font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:5px}
+.hint{font-size:11px;color:var(--mut);margin-top:3px}
+input[type=text],input[type=number],input[type=date],input[type=tel],select,textarea{width:100%;border:1.5px solid var(--bdr);border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;color:var(--txt);background:#fff;transition:border-color .18s;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235f7585' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(26,74,92,.09)}
+input[readonly]{background:#f5f7f9;color:var(--mut)}
+textarea{resize:vertical;min-height:68px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.yn{display:flex;gap:6px}
+.yn button{flex:1;padding:9px 8px;border:1.5px solid var(--bdr);border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:.15s;color:var(--mut);touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.yn button.on.y{background:var(--yesbg);border-color:var(--yes);color:var(--yes)}
+.yn button.on.n{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:7px 14px;border:1.5px solid var(--bdr);border-radius:30px;font-size:12.5px;font-weight:500;cursor:pointer;background:#fff;color:var(--mut);transition:.15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.pill:hover{border-color:var(--p);color:var(--p)}
+.pill.on{background:var(--p);border-color:var(--p);color:#fff}
+.pill.rf.on{background:var(--no);border-color:var(--no)}
+.nrs{display:flex;gap:4px}
+.nb{flex:1;padding:7px 2px;border:1.5px solid var(--bdr);border-radius:6px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;text-align:center;color:var(--mut);min-width:0;touch-action:manipulation;font-family:inherit}
+.nb.on{background:var(--p);border-color:var(--p);color:#fff}
+.nrs-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:3px}
+.sh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:14px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--bdr)}
+.ci{margin-top:8px;padding:12px 14px;background:var(--pl);border-left:3px solid var(--pm);border-radius:0 8px 8px 0}
+.hide{display:none!important}
+/* visit selector */
+.vsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:600px){.vsel{grid-template-columns:1fr}}
+.vbtn{border:2px solid var(--bdr);border-radius:12px;background:#fff;padding:14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--txt);transition:.15s}
+.vbtn b{display:block;font-size:14px;color:var(--p);margin-bottom:3px}
+.vbtn span{font-size:12px;color:var(--mut)}
+.vbtn:hover{border-color:var(--pm)}
+.vbtn.on{border-color:var(--p);background:var(--pl);box-shadow:0 0 0 3px rgba(26,74,92,.1)}
+/* severity rows */
+.sevrow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--bdr);margin-bottom:0}
+.sevrow>label{margin-bottom:0}
+.sevrow .pill{padding:5px 11px;font-size:12px}
+@media(max-width:600px){.sevrow{grid-template-columns:1fr}}
+.sev .pill.on[data-v="Mild"]{background:#7aa95c;border-color:#7aa95c}
+.sev .pill.on[data-v="Moderate"]{background:#d08a2c;border-color:#d08a2c}
+.sev .pill.on[data-v="Severe"]{background:var(--no);border-color:var(--no)}
+.sev .pill.on[data-v="None"]{background:#8a9aaa;border-color:#8a9aaa}
+/* repeatable rows */
+.rows{width:100%;border-collapse:collapse}
+.rows th{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);text-align:left;padding:0 4px 5px;font-weight:700}
+.rows td{padding:3px 4px;vertical-align:top}
+.rows td input{padding:7px 9px;font-size:12.5px}
+.rows td.x{width:30px}
+.rows td.x button{border:none;background:none;color:var(--mut);font-size:17px;cursor:pointer;padding:4px}
+.addrow{margin-top:8px;border:1.5px dashed var(--pm);color:var(--pm);background:#fff;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+@media(max-width:600px){.rows thead{display:none}.rows tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px 0;border-bottom:1px dashed var(--bdr)}.rows td.x{grid-column:span 2;text-align:right}}
+.alert{margin-top:8px;padding:9px 12px;border-radius:8px;background:var(--nobg);border:1.5px solid #e4a3a3;color:var(--no);font-size:12.5px;font-weight:600}
+footer{text-align:center;padding:20px 16px;font-size:12px;color:var(--mut);border-top:1px solid var(--bdr);margin-top:8px}
+footer strong{color:var(--p)}
+footer .cite{font-size:10.5px;margin-top:6px;line-height:1.7;color:#8a9aaa}
+@media print{body,html{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div>
+      <h1>Oncology Patient Intake</h1>
+      <div class="hdr-sub">Patient self-intake (nurse-assisted) &nbsp;·&nbsp; All cancers &nbsp;·&nbsp; Dr Vidhu Khare</div>
+    </div>
+    <div class="hdr-btns">
+      <button class="pbtn" onclick="printSummary()">🖨 Print</button>
+      <button class="pbtn" onclick="saveShare()">💾 Save &amp; Share</button>
+      <label class="pbtn" for="load-inp" style="cursor:pointer">📂 Load</label>
+      <input type="file" id="load-inp" accept=".html" style="display:none" onchange="loadForm(this)">
+      <button class="pbtn pbtn-reset" onclick="resetForm()">↺ Reset</button>
+    </div>
+  </div>
+  <div class="vchip" id="vchip">Choose today's visit type below</div>
+</header>
+
+<div class="panels" id="form">
+
+<div class="intro">Please fill in whatever you can. If you are unsure about a question, leave it blank — the nurse will help you. All answers are seen by your doctor before the consultation.</div>
+
+<!-- ═══ VISIT TYPE ═══ -->
+<div class="card">
+  <div class="ctitle">Today's Visit</div>
+  <div class="f"><label>What kind of visit is this?</label>
+    <div class="vsel" data-k="visit" data-kind="visit">
+      <button type="button" class="vbtn" data-v="new"><b>First visit</b><span>First time seeing this doctor / clinic</span></button>
+      <button type="button" class="vbtn" data-v="ontx"><b>Returning — on treatment</b><span>Currently getting chemo, radiation, tablets or injections, or recovering from an operation</span></button>
+      <button type="button" class="vbtn" data-v="fu"><b>Returning — check-up</b><span>Treatment is finished, or I come for regular monitoring</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT YOU ═══ -->
+<div class="card" data-show="visit=new|ontx|fu">
+  <div class="ctitle">About You</div>
+  <div class="g3">
+    <div class="f"><label>Full name</label><input type="text" data-k="name" placeholder="First, Last"></div>
+    <div class="f"><label>Date of birth</label><input type="date" data-k="dob"></div>
+    <div class="f"><label>Age (years)</label><input type="number" data-k="age" readonly title="Calculated from date of birth"></div>
+  </div>
+  <div class="g3">
+    <div class="f"><label>Sex</label><select data-k="sex"><option value="">—</option><option>Female</option><option>Male</option><option>Other / prefer not to say</option></select></div>
+    <div class="f"><label>Hospital ID (UHID)</label><input type="text" data-k="uhid" placeholder="Nurse can fill"></div>
+    <div class="f"><label>Date of visit</label><input type="date" data-k="vdate"></div>
+  </div>
+  <div class="g2">
+    <div class="f"><label>Mobile number</label><input type="tel" data-k="phone"></div>
+    <div class="f"><label>Is this number on WhatsApp?</label><div class="yn" data-k="wa"></div></div>
+  </div>
+  <div data-show="visit=new">
+    <div class="g2">
+      <div class="f"><label>Family member / caregiver name</label><input type="text" data-k="cg_name"></div>
+      <div class="f"><label>Their relation and mobile number</label><input type="text" data-k="cg_rel" placeholder="e.g. Son, 98XXXXXXXX"></div>
+    </div>
+    <div class="g3">
+      <div class="f"><label>City / State</label><input type="text" data-k="city"></div>
+      <div class="f"><label>Language you prefer</label><select data-k="lang"><option value="">—</option><option>Hindi</option><option>English</option><option>Punjabi</option><option>Bengali</option><option>Urdu</option><option>Other</option></select></div>
+      <div class="f"><label>Occupation</label><input type="text" data-k="occ"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>How will treatment be paid for?</label><div class="pills" data-k="pay" data-opts="Self|Private insurance|CGHS / ECHS|Ayushman Bharat (PM-JAY)|State scheme|Employer / PSU|Not sure"></div></div>
+      <div class="f"><label>Who sent you to us?</label><div class="pills single" data-k="refby" data-opts="Came myself|Another doctor|Another hospital|Screening camp|Friend / family|Internet"></div>
+        <div class="ci" data-show="refby=Another doctor|Another hospital"><div class="f"><label>Doctor / hospital name</label><input type="text" data-k="refname"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FIRST VISIT: WHAT BRINGS YOU ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">What Brings You Here</div>
+  <div class="f"><label>Which part of the body is the problem in? (tick all that apply)</label>
+    <div class="pills" data-k="site" data-opts="Breast|Mouth / tongue / throat|Thyroid / neck|Lung / chest|Food pipe / stomach|Bowel / rectum|Liver / gallbladder / pancreas|Uterus / cervix / ovary|Prostate / testis|Kidney / bladder|Blood / lymph glands|Bone / muscle|Brain / spine|Skin|Not sure / other"></div>
+  </div>
+  <div class="f"><label>Where are you in your journey?</label>
+    <div class="pills single" data-k="stage" data-opts="I have a symptom, no tests yet|Tests suggest possible cancer|Cancer confirmed by biopsy|Already treated elsewhere — want an opinion|Cancer has come back|Here for a cancer screening / check-up"></div>
+  </div>
+  <div class="f"><label>In your own words, what is the main problem?</label><textarea data-k="cc" placeholder="e.g. Lump in the right breast for 2 months, slowly growing"></textarea></div>
+  <div class="f"><label>Since when?</label><input type="text" data-k="cc_dur" placeholder="e.g. 3 weeks, 2 months, 1 year"></div>
+  <div class="sh">Symptoms you have noticed (tick all that apply)</div>
+  <div class="f"><label>Symptoms</label>
+    <div class="pills" data-k="sym" data-opts="Lump or swelling|Pain|!Weight loss without trying|Loss of appetite|Tiredness / weakness|Fever or night sweats|Cough|!Breathlessness|!Blood in cough, vomit, stool or urine|!Difficulty swallowing|Change in bowel or bladder habit|!Unusual vaginal bleeding|Non-healing ulcer or wound|Change in voice|!Yellow eyes / skin (jaundice)|Bone or back pain|!Headache, fits, weakness of limbs|None of these"></div>
+    <div class="hint">Red-highlighted symptoms are flagged for the doctor.</div>
+  </div>
+  <div class="f" data-show="sym~Pain"><label>Where is the pain?</label><input type="text" data-k="pain_site"></div>
+  <div class="f"><label>Anything else you want the doctor to know?</label><textarea data-k="cc_other"></textarea></div>
+</div>
+
+<!-- ═══ FIRST VISIT: TREATMENT ALREADY RECEIVED ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">Cancer Treatment Already Received</div>
+  <div class="f"><label>Have you already had any treatment for this problem?</label><div class="yn" data-k="prevtx"></div></div>
+  <div class="ci" data-show="prevtx=Yes">
+    <div class="f"><label>Which treatments? (tick all)</label><div class="pills" data-k="prevtx_type" data-opts="Operation|Chemotherapy|Radiation|Hormone tablets / injections|Targeted therapy / immunotherapy|Ayurvedic / homeopathic / other|Not sure"></div></div>
+    <div class="f"><label>Where and when? (hospital, month/year, any details)</label><textarea data-k="prevtx_det" placeholder="e.g. Operation at XYZ Hospital, March 2026; 4 cycles chemo till July 2026"></textarea></div>
+  </div>
+</div>
+
+<!-- ═══ ON TREATMENT ═══ -->
+<div class="card" data-show="visit=ontx">
+  <div class="ctitle">Your Current Treatment</div>
+  <div class="f"><label>What treatment are you getting now? (tick all)</label>
+    <div class="pills" data-k="tx_now" data-opts="Chemotherapy (drip)|Chemotherapy tablets|Targeted therapy / immunotherapy|Hormone tablets / injections|Radiation|Recovering after an operation|Not sure"></div>
+  </div>
+  <div class="g3">
+    <div class="f"><label>Cycle / session number</label><input type="text" data-k="tx_cycle" placeholder="e.g. Cycle 3 of 6"></div>
+    <div class="f"><label>Date of last treatment</label><input type="date" data-k="tx_last"></div>
+    <div class="f"><label>Next treatment due</label><input type="date" data-k="tx_next"></div>
+  </div>
+  <div class="g2">
+    <div class="f"><label>Have any treatment doses been missed or delayed?</label><div class="yn" data-k="tx_missed"></div>
+      <div class="ci" data-show="tx_missed=Yes"><div class="f"><label>What happened?</label><input type="text" data-k="tx_missed_det"></div></div>
+    </div>
+    <div class="f" data-show="tx_now~Chemotherapy tablets|Hormone tablets / injections|Targeted therapy / immunotherapy"><label>In the last 7 days, how many days did you forget your cancer tablets?</label>
+      <div class="pills single" data-k="adh7" data-opts="0 days|1 day|2–3 days|More than 3 days|I stopped them"></div>
+    </div>
+  </div>
+  <div class="sh">Side effects since your last treatment</div>
+  <p class="hint" style="margin-bottom:8px">Mild = noticeable but not affecting daily life · Moderate = affecting daily activities · Severe = unable to do daily activities / needed urgent help</p>
+  <div class="f sevrow"><label>Nausea / vomiting</label><div class="pills single sev" data-k="se_nv" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Loose motions</label><div class="pills single sev" data-k="se_diar" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Constipation</label><div class="pills single sev" data-k="se_const" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Mouth sores</label><div class="pills single sev" data-k="se_mouth" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Tiredness</label><div class="pills single sev" data-k="se_fat" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Numbness / tingling of hands or feet</label><div class="pills single sev" data-k="se_neuro" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Skin rash / hand-foot peeling</label><div class="pills single sev" data-k="se_skin" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Breathlessness</label><div class="pills single sev" data-k="se_breath" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Pain</label><div class="pills single sev" data-k="se_pain" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Swelling of arm / leg</label><div class="pills single sev" data-k="se_swell" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Burning / pain while passing urine</label><div class="pills single sev" data-k="se_urine" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Joint / muscle pain</label><div class="pills single sev" data-k="se_joint" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Hot flushes</label><div class="pills single sev" data-k="se_flush" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="f sevrow"><label>Wound / operation-site problem</label><div class="pills single sev" data-k="se_wound" data-opts="None|Mild|Moderate|!Severe"></div></div>
+  <div class="sh">Warning signs</div>
+  <div class="g2">
+    <div class="f"><label>Fever (100.4 °F / 38 °C or more) or shivering?</label><div class="yn" data-k="se_fever" data-flag="Yes"></div></div>
+    <div class="f"><label>Bleeding or easy bruising?</label><div class="yn" data-k="se_bleed" data-flag="Yes"></div></div>
+    <div class="f"><label>Chest pain or fast heartbeat?</label><div class="yn" data-k="se_chest" data-flag="Yes"></div></div>
+    <div class="f"><label>Admitted to hospital / emergency since last visit?</label><div class="yn" data-k="se_adm" data-flag="Yes"></div>
+      <div class="ci" data-show="se_adm=Yes"><div class="f"><label>Where, when and why?</label><input type="text" data-k="se_adm_det"></div></div>
+    </div>
+  </div>
+  <div class="alert" data-show="se_fever=Yes">Fever during cancer treatment needs urgent attention — please tell the nurse now.</div>
+  <div class="f" style="margin-top:12px"><label>Any other side effect or problem?</label><textarea data-k="se_other"></textarea></div>
+</div>
+
+<!-- ═══ CHECK-UP (FOLLOW-UP / MONITORING) ═══ -->
+<div class="card" data-show="visit=fu">
+  <div class="ctitle">Your Check-Up</div>
+  <div class="g2">
+    <div class="f"><label>Main treatment finished in (month / year)</label><input type="text" data-k="fu_end" placeholder="e.g. Aug 2025 — or 'no treatment, only monitoring'"></div>
+    <div class="f"><label>Are you still taking any long-term cancer tablets / injections?</label><div class="yn" data-k="fu_ltt"></div>
+      <div class="ci" data-show="fu_ltt=Yes">
+        <div class="f"><label>Name of medicine</label><input type="text" data-k="fu_ltt_name" placeholder="e.g. Letrozole, Tamoxifen"></div>
+        <div class="f"><label>In the last 7 days, how many days did you forget it?</label><div class="pills single" data-k="adh7_fu" data-opts="0 days|1 day|2–3 days|More than 3 days|I stopped it"></div></div>
+        <div class="f" data-show="adh7_fu=I stopped it"><label>Why did you stop?</label><input type="text" data-k="fu_stop_why" placeholder="e.g. joint pains, cost, felt it was not needed"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sh">Any new problem since your last check-up? (tick all that apply)</div>
+  <div class="f"><label>New symptoms</label>
+    <div class="pills" data-k="fu_new" data-opts="!New lump or swelling anywhere|!Pain that does not go away (more than 2 weeks)|!Bone or back pain|!Cough or breathlessness|!Headache, vomiting, blurred vision or weakness|!Weight loss without trying|Loss of appetite|!Yellow eyes / swollen abdomen|!Bleeding from anywhere|Change in bowel or bladder habit|Change in voice or difficulty swallowing|No new problems"></div>
+  </div>
+  <div class="f" data-show="fu_new~New lump or swelling anywhere|Pain that does not go away (more than 2 weeks)|Bone or back pain|Cough or breathlessness|Headache, vomiting, blurred vision or weakness|Weight loss without trying|Loss of appetite|Yellow eyes / swollen abdomen|Bleeding from anywhere|Change in bowel or bladder habit|Change in voice or difficulty swallowing"><label>Tell us more (where, since when)</label><textarea data-k="fu_new_det"></textarea></div>
+  <div class="sh">Long-term effects of treatment (tick all that apply)</div>
+  <div class="f"><label>Ongoing problems</label>
+    <div class="pills" data-k="fu_late" data-opts="Tiredness|Numbness / tingling|Swelling of arm or leg|Stiff shoulder / joint|Joint or muscle pain|Hot flushes / menopause symptoms|Poor sleep|Memory / concentration problems|Sexual health concerns|Fear of cancer coming back|Difficulty returning to work|Money worries|None"></div>
+  </div>
+</div>
+
+<!-- ═══ RETURNING: SINCE LAST VISIT ═══ -->
+<div class="card" data-show="visit=ontx|fu">
+  <div class="ctitle">Since Your Last Visit</div>
+  <div class="f"><label>Reason for today's visit</label><div class="pills single" data-k="rv_reason" data-opts="Routine / scheduled visit|New problem|To show test reports|Before next treatment|Other"></div></div>
+  <div class="g2">
+    <div class="f"><label>Any new illness, operation or hospital stay?</label><div class="yn" data-k="rv_ill"></div>
+      <div class="ci" data-show="rv_ill=Yes"><div class="f"><label>Details</label><input type="text" data-k="rv_ill_det"></div></div>
+    </div>
+    <div class="f"><label>Any change in your regular medicines?</label><div class="yn" data-k="rv_med"></div>
+      <div class="ci" data-show="rv_med=Yes"><div class="f"><label>What changed?</label><input type="text" data-k="rv_med_det"></div></div>
+    </div>
+    <div class="f"><label>Seen any other doctor for this illness?</label><div class="yn" data-k="rv_doc"></div>
+      <div class="ci" data-show="rv_doc=Yes"><div class="f"><label>Whom / what advice?</label><input type="text" data-k="rv_doc_det"></div></div>
+    </div>
+    <div class="f" data-show="sex=Female"><label>Could you be pregnant now?</label><div class="pills single" data-k="preg_rv" data-opts="No|!Yes|Not sure"></div></div>
+  </div>
+</div>
+
+<!-- ═══ HOW YOU FEEL TODAY (ALL) ═══ -->
+<div class="card" data-show="visit=new|ontx|fu">
+  <div class="ctitle">How You Feel Today</div>
+  <p class="hint" style="margin-bottom:12px">Tap one number for each: 0 = not at all, 10 = worst possible. Think about how you feel <b>now</b>.</p>
+  <div class="g2">
+    <div class="f"><label>Pain</label><div class="nrs" data-k="es_pain"></div></div>
+    <div class="f"><label>Tiredness (lack of energy)</label><div class="nrs" data-k="es_tired"></div></div>
+    <div class="f"><label>Drowsiness (feeling sleepy)</label><div class="nrs" data-k="es_drowsy"></div></div>
+    <div class="f"><label>Nausea (feeling like vomiting)</label><div class="nrs" data-k="es_nausea"></div></div>
+    <div class="f"><label>Lack of appetite</label><div class="nrs" data-k="es_appetite"></div></div>
+    <div class="f"><label>Shortness of breath</label><div class="nrs" data-k="es_breath"></div></div>
+    <div class="f"><label>Depression (feeling sad)</label><div class="nrs" data-k="es_dep"></div></div>
+    <div class="f"><label>Anxiety (feeling nervous)</label><div class="nrs" data-k="es_anx"></div></div>
+    <div class="f"><label>Wellbeing (0 = best, 10 = worst)</label><div class="nrs" data-k="es_well"></div></div>
+    <div class="f"><label>Any other problem (name it and score it)</label><input type="text" data-k="es_other" placeholder="e.g. Constipation — 6"></div>
+  </div>
+  <div class="sh">Distress</div>
+  <div class="f"><label>Overall, how much distress (worry, stress, upset) have you felt in the past week, including today?</label><div class="nrs" data-k="dt" data-flagmin="4"></div>
+    <div class="nrs-ends"><span>0 No distress</span><span>10 Extreme distress</span></div>
+  </div>
+  <div class="f"><label>What is worrying you? (tick all that apply)</label>
+    <div class="pills" data-k="dt_areas" data-opts="Money / treatment cost|Travel / stay for treatment|Work / job|Looking after children or family|Family relationships|Fear / worry|Sadness / low mood|Sleep|Physical symptoms|Faith / spiritual concerns|Nothing in particular"></div>
+  </div>
+  <div class="f"><label>Would you like to talk to a counsellor or social worker?</label><div class="yn" data-k="dt_counsel" data-flag="Yes"></div></div>
+</div>
+
+<!-- ═══ DAILY ACTIVITY (ALL) ═══ -->
+<div class="card" data-show="visit=new|ontx|fu">
+  <div class="ctitle">Your Daily Activity</div>
+  <div class="f"><label>Which best describes you over the past 2 weeks?</label>
+    <div class="pills single" data-k="func" data-opts="Fully active, doing everything as before|Can't do heavy work, but can walk and do light work|Up and about more than half the day; look after myself but can't work|In bed or chair more than half the day; need some help|In bed or chair all day; need help with everything"></div>
+  </div>
+  <div data-show="age>=65">
+    <div class="sh">For patients aged 65 and above</div>
+    <div class="g2">
+      <div class="f"><label>Have you fallen in the last 6 months?</label><div class="yn" data-k="ger_fall" data-flag="Yes"></div></div>
+      <div class="f"><label>Do you need help with shopping, money or taking medicines?</label><div class="yn" data-k="ger_iadl" data-flag="Yes"></div></div>
+      <div class="f"><label>Have you or your family noticed memory problems?</label><div class="yn" data-k="ger_mem" data-flag="Yes"></div></div>
+      <div class="f"><label>Have you lost weight without trying in the last 6 months?</label><div class="yn" data-k="ger_wt" data-flag="Yes"></div></div>
+      <div class="f"><label>How many different medicines do you take daily?</label><input type="number" data-k="ger_meds" min="0"></div>
+      <div class="f"><label>Who lives with you / helps you?</label><input type="text" data-k="ger_support" placeholder="e.g. lives with son; alone"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REPORTS (ALL) ═══ -->
+<div class="card" data-show="visit=new|ontx|fu">
+  <div class="ctitle" id="rep-title">Reports &amp; Documents You Have Brought</div>
+  <div class="f"><label>Tick what you have with you today</label>
+    <div class="pills" data-k="docs" data-opts="Biopsy / HPE report|Biopsy slides / blocks|FNAC report|Ultrasound|Mammogram|X-ray|CT scan|MRI|PET-CT|Bone scan|Endoscopy / colonoscopy|Blood tests|Tumour markers|Genetic test|Discharge summary|Operation notes|Chemo / radiation record|Previous prescriptions|Films / CDs|None"></div>
+  </div>
+  <div class="f"><label>Important reports (nurse can help — newest first)</label>
+    <table class="rows" data-rows="reports" data-cols="Date|Test / report|Where done|Main finding">
+      <thead><tr><th>Date</th><th>Test / report</th><th>Where done</th><th>Main finding</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button type="button" class="addrow" onclick="addRow('reports')">＋ Add report</button>
+  </div>
+</div>
+
+<!-- ═══ FIRST VISIT: HEALTH HISTORY ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">Your Health History</div>
+  <div class="f"><label>Do you have any of these? (tick all)</label>
+    <div class="pills" data-k="pmh" data-opts="Diabetes|High blood pressure|Heart disease|Stroke|Asthma / COPD|Tuberculosis (past or current)|Kidney disease|Liver disease|Hepatitis B or C|HIV|Thyroid problem|Epilepsy / fits|Bleeding disorder|Depression / anxiety|Previous cancer|None"></div>
+  </div>
+  <div class="f" data-show="pmh~Previous cancer"><label>Which cancer, and when?</label><input type="text" data-k="pmh_ca"></div>
+  <div class="f"><label>Any other illness</label><input type="text" data-k="pmh_other"></div>
+  <div class="f"><label>Previous operations (what and when)</label><textarea data-k="psh" placeholder="e.g. Caesarean 2010, gallbladder removal 2018"></textarea></div>
+  <div class="sh">Medicines &amp; allergies</div>
+  <div class="f"><label>Medicines you take regularly (name and dose, if known)</label><textarea data-k="meds" placeholder="Or show the strips / prescription to the nurse"></textarea></div>
+  <div class="g2">
+    <div class="f"><label>Do you take any blood thinner? (e.g. Aspirin, Clopidogrel, Warfarin, Apixaban)</label><div class="yn" data-k="bthin" data-flag="Yes"></div>
+      <div class="ci" data-show="bthin=Yes"><div class="f"><label>Which one?</label><input type="text" data-k="bthin_name"></div></div>
+    </div>
+    <div class="f"><label>Any allergy to medicines, food, iodine contrast or latex?</label><div class="yn" data-k="allergy" data-flag="Yes"></div>
+      <div class="ci" data-show="allergy=Yes"><div class="f"><label>Allergic to what, and what happened?</label><input type="text" data-k="allergy_det"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FIRST VISIT: WOMEN'S HEALTH ═══ -->
+<div class="card" data-show="visit=new & sex=Female">
+  <div class="ctitle">Women's Health</div>
+  <div class="g2">
+    <div class="f"><label>Periods</label><select data-k="menses"><option value="">—</option><option>Still having periods</option><option>Stopped naturally (menopause)</option><option>Stopped after operation / treatment</option><option>Not sure</option></select></div>
+    <div class="f" data-show="menses=Still having periods"><label>First day of last period</label><input type="date" data-k="lmp"></div>
+    <div class="f" data-show="menses=Stopped naturally (menopause)"><label>Age when periods stopped</label><input type="number" data-k="meno_age" min="20" max="70"></div>
+    <div class="f"><label>Could you be pregnant now?</label><div class="pills single" data-k="preg" data-opts="No|!Yes|Not sure"></div></div>
+    <div class="f"><label>Number of children</label><input type="number" data-k="parity" min="0"></div>
+    <div class="f"><label>Currently breastfeeding?</label><div class="yn" data-k="bf"></div></div>
+    <div class="f"><label>Taking hormone pills (birth-control pills or HRT)?</label><div class="yn" data-k="hrt"></div></div>
+  </div>
+</div>
+
+<!-- ═══ FIRST VISIT: FAMILY HISTORY ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">Family History</div>
+  <div class="f"><label>Has any blood relative had cancer? (parents, brothers, sisters, children, grandparents, uncles, aunts, cousins)</label><div class="yn" data-k="fh"></div></div>
+  <div class="ci" data-show="fh=Yes">
+    <div class="f"><label>Relatives with cancer</label>
+      <table class="rows" data-rows="family" data-cols="Relation|Type of cancer|Age when diagnosed|Mother's / father's side">
+        <thead><tr><th>Relation</th><th>Type of cancer</th><th>Age when diagnosed</th><th>Mother's / father's side</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" class="addrow" onclick="addRow('family')">＋ Add relative</button>
+    </div>
+    <div class="f"><label>Has anyone in the family had a genetic test for cancer (e.g. BRCA)?</label><div class="pills single" data-k="fh_gene" data-opts="No|Yes|Not sure"></div></div>
+  </div>
+</div>
+
+<!-- ═══ FIRST VISIT: HABITS ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">Habits</div>
+  <div class="g2">
+    <div class="f"><label>Smoking (cigarette, bidi, hookah)</label><select data-k="h_smoke"><option value="">—</option><option>Never</option><option>Used to, stopped</option><option>Currently</option></select></div>
+    <div class="f"><label>Chewing tobacco (gutkha, khaini, zarda)</label><select data-k="h_chew"><option value="">—</option><option>Never</option><option>Used to, stopped</option><option>Currently</option></select></div>
+    <div class="f"><label>Paan / supari (betel nut)</label><select data-k="h_paan"><option value="">—</option><option>Never</option><option>Used to, stopped</option><option>Currently</option></select></div>
+    <div class="f"><label>Alcohol</label><select data-k="h_alc"><option value="">—</option><option>Never</option><option>Used to, stopped</option><option>Currently</option></select></div>
+  </div>
+  <div class="f" data-show="h_smoke=Used to, stopped|Currently"><label>Smoking — how much per day, for how many years?</label><input type="text" data-k="h_smoke_det"></div>
+  <div class="f" data-show="h_chew=Used to, stopped|Currently"><label>Tobacco chewing — how much per day, for how many years?</label><input type="text" data-k="h_chew_det"></div>
+  <div class="f" data-show="h_alc=Used to, stopped|Currently"><label>Alcohol — how much, how often?</label><input type="text" data-k="h_alc_det"></div>
+  <div class="f" data-show="h_smoke=Currently | h_chew=Currently"><label>Would you like help to quit tobacco?</label><div class="yn" data-k="h_quit"></div></div>
+</div>
+
+<!-- ═══ FIRST VISIT: SUPPORT ═══ -->
+<div class="card" data-show="visit=new">
+  <div class="ctitle">Support &amp; Practical Needs</div>
+  <div class="g2">
+    <div class="f"><label>Who came with you today?</label><input type="text" data-k="sup_with" placeholder="e.g. Husband, daughter, alone"></div>
+    <div class="f"><label>Do you live far away and need a place to stay during treatment?</label><div class="yn" data-k="sup_stay"></div></div>
+    <div class="f"><label>Would you like to speak to someone about treatment costs?</label><div class="yn" data-k="sup_fin"></div></div>
+    <div class="f"><label>Is there anything about your religion, diet or customs we should respect?</label><input type="text" data-k="sup_cult"></div>
+  </div>
+</div>
+
+<!-- ═══ NURSE CHECK (ALL) ═══ -->
+<div class="card" data-show="visit=new|ontx|fu">
+  <div class="ctitle">Nurse Check</div>
+  <div class="g4">
+    <div class="f"><label>Height (cm)</label><input type="number" data-k="ht" step="0.1"></div>
+    <div class="f"><label>Weight (kg)</label><input type="number" data-k="wt" step="0.1"></div>
+    <div class="f"><label>BMI</label><input type="number" data-k="bmi" readonly title="Calculated"></div>
+    <div class="f"><label>BSA (m²)</label><input type="number" data-k="bsa" readonly title="Mosteller, calculated"></div>
+  </div>
+  <div class="g4">
+    <div class="f"><label>BP (mmHg)</label><input type="text" data-k="bp" placeholder="120/80"></div>
+    <div class="f"><label>Pulse (/min)</label><input type="number" data-k="pulse"></div>
+    <div class="f"><label>Temp (°F)</label><input type="number" data-k="temp" step="0.1"></div>
+    <div class="f"><label>SpO₂ (%)</label><input type="number" data-k="spo2"></div>
+  </div>
+  <div class="g2">
+    <div class="f" data-show="visit=ontx|fu"><label>Weight at last visit (kg)</label><input type="number" data-k="wt_prev" step="0.1"></div>
+    <div class="f" data-show="visit=ontx|fu"><label>Weight change</label><input type="text" data-k="wt_chg" readonly></div>
+    <div class="f"><label>Random blood sugar (mg/dL), if checked</label><input type="number" data-k="rbs"></div>
+    <div class="f"><label>Form filled by</label><div class="pills single" data-k="filledby" data-opts="Patient|Patient with nurse help|Family member|Nurse"></div></div>
+    <div class="f"><label>Nurse name</label><input type="text" data-k="nurse"></div>
+  </div>
+</div>
+
+</div><!-- .panels -->
+
+<footer>
+  <strong>Created by Dr Vidhu Khare</strong><br>
+  <div class="cite">Symptom scores modelled on ESAS-r (Watanabe et al., Psychooncology 2011, PMID 21671304) · Patient-reported symptom monitoring: Basch et al., JCO 2016 (PMID 26644527) · Distress: NCCN Distress Thermometer; cut-off ≥4 per Asian meta-analysis (PMID 32040797) · Daily activity mirrors ECOG performance status (Oken et al., 1982, PMID 7165009) · Age ≥65 screen: ASCO Geriatric Oncology Guideline update 2023 (PMID 37459573)</div>
+</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const VLABEL={new:'First visit',ontx:'Returning — on treatment',fu:'Returning — check-up'};
+
+// ── BUILD COMPACT WIDGETS ───────────────────────────────────
+function build(){
+  $$('.yn[data-k]').forEach(g=>{if(g.children.length)return;g.innerHTML='<button type="button" class="y" data-v="Yes">Yes</button><button type="button" class="n" data-v="No">No</button>';});
+  $$('.pills[data-opts]').forEach(g=>{if(g.children.length)return;
+    g.innerHTML=g.dataset.opts.split('|').map(o=>{const rf=o.startsWith('!');const v=rf?o.slice(1):o;return `<button type="button" class="pill${rf?' rf':''}" data-v="${v.replace(/"/g,'&quot;')}">${v}</button>`;}).join('');});
+  $$('.nrs[data-k]').forEach(g=>{if(g.children.length)return;let h='';for(let i=0;i<=10;i++)h+=`<button type="button" class="nb" data-v="${i}">${i}</button>`;g.innerHTML=h;});
+  $$('table.rows').forEach(t=>{if(!$('tbody',t).children.length){const n=t.dataset.rows==='reports'?3:2;for(let i=0;i<n;i++)addRow(t.dataset.rows,null,true);}});
+}
+
+// ── READ / WRITE A FIELD ────────────────────────────────────
+function readEl(el){
+  if(el.dataset.kind==='visit'||el.matches('.yn,.pills.single,.nrs')){const b=el.querySelector('.on');return b?b.dataset.v:'';}
+  if(el.matches('.pills'))return $$('.pill.on',el).map(b=>b.dataset.v);
+  return el.value;
+}
+function writeEl(el,v){
+  if(el.matches('.yn,.pills,.nrs')||el.dataset.kind==='visit'){
+    const arr=Array.isArray(v)?v:[v];
+    [...el.children].forEach(b=>b.classList.toggle('on',arr.includes(b.dataset.v)));
+  }else el.value=v??'';
+}
+function val(k){const el=$(`[data-k="${k}"]`);return el?readEl(el):'';}
+
+// ── CLICK HANDLING ──────────────────────────────────────────
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const g=b.parentElement;if(!g||!g.dataset.k)return;
+  if(g.matches('.pills')&&!g.matches('.single')){
+    b.classList.toggle('on');
+    // exclusive "none" options
+    const ex=/^(None|None of these|No new problems|Nothing in particular)$/;
+    if(b.classList.contains('on')){
+      if(ex.test(b.dataset.v))[...g.children].forEach(x=>{if(x!==b)x.classList.remove('on');});
+      else [...g.children].forEach(x=>{if(ex.test(x.dataset.v))x.classList.remove('on');});
+    }
+  }else{
+    const was=b.classList.contains('on');
+    [...g.children].forEach(x=>x.classList.remove('on'));
+    if(!was||g.dataset.kind==='visit')b.classList.add('on');
+  }
+  refresh();
+});
+document.addEventListener('input',refresh);
+document.addEventListener('change',refresh);
+
+// ── CONDITIONS: "a=x|y & b~z | c>=65" ('|' between whole terms = OR) ──
+function test(term){
+  const m=term.trim().match(/^(\w+)\s*(>=|<=|=|~)\s*(.*)$/);if(!m)return true;
+  const [,k,op,rhs]=m;const v=val(k);
+  if(op==='>='||op==='<='){const n=parseFloat(v);if(isNaN(n))return false;return op==='>='?n>=+rhs:n<=+rhs;}
+  const opts=rhs.split('|').map(s=>s.trim());const arr=Array.isArray(v)?v:[v];
+  return opts.some(o=>arr.includes(o));
+}
+function cond(expr){
+  // OR-groups separated by " | " (spaced); AND by "&"
+  return expr.split(' | ').some(grp=>grp.split('&').every(test));
+}
+
+// ── DERIVED VALUES + VISIBILITY ─────────────────────────────
+function refresh(){
+  // age
+  const dob=new Date(val('dob'));const ageEl=$('[data-k="age"]');
+  if(!isNaN(dob)){const t=new Date();let a=t.getFullYear()-dob.getFullYear();const m=t.getMonth()-dob.getMonth();if(m<0||(m===0&&t.getDate()<dob.getDate()))a--;ageEl.value=a>=0?a:'';}else ageEl.value='';
+  // BMI / BSA
+  const h=parseFloat(val('ht')),w=parseFloat(val('wt'));
+  $('[data-k="bmi"]').value=(h>0&&w>0)?(w/((h/100)**2)).toFixed(1):'';
+  $('[data-k="bsa"]').value=(h>0&&w>0)?Math.sqrt(h*w/3600).toFixed(2):'';
+  const wp=parseFloat(val('wt_prev'));
+  $('[data-k="wt_chg"]').value=(w>0&&wp>0)?`${(w-wp>=0?'+':'')}${(w-wp).toFixed(1)} kg (${((w-wp)/wp*100).toFixed(1)}%)`:'';
+  // conditional sections
+  $$('[data-show]').forEach(el=>el.classList.toggle('hide',!cond(el.dataset.show)));
+  // header chip + reports title
+  const v=val('visit');
+  $('#vchip').textContent=v?VLABEL[v]+(val('name')?' · '+val('name'):''):"Choose today's visit type below";
+  $('#rep-title').textContent=v&&v!=='new'?'New Reports Since Last Visit':'Reports & Documents You Have Brought';
+}
+
+// ── REPEATABLE ROWS ─────────────────────────────────────────
+function addRow(name,values,silent){
+  const t=$(`table[data-rows="${name}"]`);const cols=t.dataset.cols.split('|');
+  const tr=document.createElement('tr');
+  tr.innerHTML=cols.map((c,i)=>`<td><input type="text" placeholder="${c}" value="${values&&values[i]?String(values[i]).replace(/"/g,'&quot;'):''}"></td>`).join('')+'<td class="x"><button type="button" title="Remove" onclick="this.closest(\'tr\').remove()">×</button></td>';
+  $('tbody',t).appendChild(tr);
+  if(!silent)tr.querySelector('input').focus();
+}
+function readRows(name){
+  return $$(`table[data-rows="${name}"] tbody tr`).map(tr=>$$('input',tr).map(i=>i.value.trim())).filter(r=>r.some(Boolean));
+}
+
+// ── STATE ───────────────────────────────────────────────────
+function collectState(){
+  const data={};
+  $$('[data-k]').forEach(el=>{data[el.dataset.k]=readEl(el);});
+  const rows={};$$('table.rows').forEach(t=>rows[t.dataset.rows]=readRows(t.dataset.rows));
+  return {form:'onco-intake',v:1,saved:new Date().toISOString(),data,rows};
+}
+function restoreState(s){
+  if(!s||!s.data)return;
+  Object.entries(s.data).forEach(([k,v])=>{const el=$(`[data-k="${k}"]`);if(el)writeEl(el,v);});
+  if(s.rows)Object.entries(s.rows).forEach(([n,list])=>{
+    const t=$(`table[data-rows="${n}"]`);if(!t)return;$('tbody',t).innerHTML='';
+    list.forEach(r=>addRow(n,r,true));
+    const min=n==='reports'?3:2;for(let i=list.length;i<min;i++)addRow(n,null,true);
+  });
+  refresh();
+}
+
+// ── SUMMARY (used for print + clinician import) ─────────────
+function visible(el){return !el.closest('.hide');}
+function buildSummary(){
+  const sections=[];
+  $$('#form .card').forEach(card=>{
+    if(!visible(card))return;
+    const title=$('.ctitle',card).textContent.trim();
+    const items=[];
+    $$('.f',card).forEach(f=>{
+      if(!visible(f))return;
+      const lab=[...f.children].find(c=>c.tagName==='LABEL');if(!lab)return;
+      const ctrl=[...f.children].find(c=>c.dataset&&c.dataset.k);
+      const tbl=[...f.children].find(c=>c.matches&&c.matches('table.rows'));
+      const lbl=lab.textContent.trim();
+      if(tbl){
+        const cols=tbl.dataset.cols.split('|');
+        readRows(tbl.dataset.rows).forEach(r=>items.push({lbl,val:r.map((x,i)=>x?`${cols[i]}: ${x}`:'').filter(Boolean).join(' · ')}));
+        return;
+      }
+      if(!ctrl)return;
+      let v=readEl(ctrl);let flag=false;
+      if(Array.isArray(v)){
+        if(!v.length)return;
+        const rfs=$$('.pill.rf.on',ctrl).map(b=>b.dataset.v);
+        flag=rfs.length>0;v=v.join(' · ');
+      }else{
+        if(v===''||v==null)return;
+        if(ctrl.dataset.k==='visit')v=VLABEL[v]||v;
+        if(ctrl.dataset.flag&&v===ctrl.dataset.flag)flag=true;
+        if(ctrl.matches('.pills.single')){const on=$('.pill.on',ctrl);if(on&&on.classList.contains('rf'))flag=true;}
+        if(ctrl.matches('.nrs')){if(ctrl.dataset.flagmin&&+v>=+ctrl.dataset.flagmin)flag=true;v=v+'/10';}
+      }
+      items.push({lbl,val:String(v),flag});
+    });
+    if(items.length)sections.push({title,items});
+  });
+  return sections;
+}
+
+// ── SAVE & SHARE (self-contained HTML, re-openable) ─────────
+async function saveShare(){
+  const state=collectState();state.summary=buildSummary();
+  state.meta={name:val('name'),uhid:val('uhid'),visit:val('visit'),vdate:val('vdate')};
+  const safe=JSON.stringify(state).replace(/</g,'\\u003c');
+  ['__ijson__','__iload__'].forEach(id=>{const n=document.getElementById(id);if(n)n.remove();});
+  let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const inject=`\n<script id="__ijson__" type="application/json">${safe}<\/script>\n<script id="__iload__">document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('__ijson__');if(el){try{restoreState(JSON.parse(el.textContent));}catch(e){console.error(e);}}});<\/script>`;
+  const bc=html.lastIndexOf('</body>');html=html.slice(0,bc)+inject+'\n'+html.slice(bc);
+  const nm=(val('name')||'patient').trim().split(/[\s,]+/).filter(Boolean).join('_');
+  const fn=`${nm}_Intake_${{new:'New',ontx:'OnRx',fu:'FollowUp'}[val('visit')]||'Form'}_${new Date().toISOString().slice(0,10)}.html`;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  if(navigator.canShare){const file=new File([blob],fn,{type:'text/html'});
+    if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:fn});return;}catch(e){if(e.name==='AbortError')return;}}}
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function loadForm(input){
+  const file=input.files[0];if(!file)return;const r=new FileReader();
+  r.onload=e=>{try{const doc=new DOMParser().parseFromString(e.target.result,'text/html');const el=doc.getElementById('__ijson__');
+    if(el){resetForm(true);restoreState(JSON.parse(el.textContent));}else alert('No saved intake found in this file.');}catch(err){alert('Could not load: '+err.message);}input.value='';};
+  r.readAsText(file);
+}
+function resetForm(silent){
+  if(!silent&&!confirm('Reset all entries? All data will be lost.'))return;
+  $$('[data-k]').forEach(el=>writeEl(el,el.matches('.pills:not(.single)')?[]:''));
+  $$('table.rows tbody').forEach(tb=>tb.innerHTML='');build();
+  $('[data-k="vdate"]').value=new Date().toISOString().slice(0,10);
+  refresh();window.scrollTo({top:0});
+}
+
+// ── PRINT ───────────────────────────────────────────────────
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function printSummary(){
+  const secs=buildSummary();if(secs.length<2){alert('Please fill in the form before printing.');return;}
+  const flags=secs.flatMap(s=>s.items.filter(i=>i.flag).map(i=>`${i.lbl}: ${i.val}`));
+  const body=secs.map(s=>`<div class="sec"><div class="sh">${esc(s.title)}</div><div class="grid">${s.items.map(i=>i.val.length>55
+    ?`<div class="long"><span class="lb">${esc(i.lbl)}: </span><span class="vl${i.flag?' fl':''}">${esc(i.val)}</span></div>`
+    :`<div class="it"><span class="lb">${esc(i.lbl)}</span><span class="vl${i.flag?' fl':''}">${esc(i.val)}</span></div>`).join('')}</div></div>`).join('');
+  const w=window.open('','_blank','width=820,height=1000');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Intake — ${esc(val('name')||'patient')}</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;font-size:10.5px;padding:14px;color:#111;line-height:1.4}
+.hdr{background:#1a4a5c;color:#fff;padding:10px 14px;margin-bottom:12px;border-radius:4px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hdr h1{font-size:13px}.hdr p{font-size:9.5px;opacity:.85;margin-top:2px}
+.flags{border:1.5px solid #b83232;background:#fdecea;border-radius:4px;padding:6px 10px;margin-bottom:10px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.flags b{color:#b83232;font-size:9px;text-transform:uppercase;letter-spacing:.8px}
+.sec{margin-bottom:10px;page-break-inside:avoid}.sh{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#1a4a5c;border-bottom:1.5px solid #1a4a5c;padding-bottom:3px;margin-bottom:6px}
+.grid{display:flex;flex-wrap:wrap;gap:3px 16px}.it{display:flex;gap:4px;align-items:baseline;min-width:150px}.long{width:100%;display:flex;gap:4px;align-items:baseline}
+.lb{font-size:8.5px;color:#777;font-weight:700;text-transform:uppercase;flex-shrink:0}.vl{font-size:10.5px}.fl{color:#b83232;font-weight:700}
+.ft{margin-top:12px;padding-top:6px;border-top:1px solid #ccc;font-size:8.5px;color:#888}</style></head><body>
+<div class="hdr"><h1>Oncology Patient Intake — ${esc(VLABEL[val('visit')]||'')}</h1><p>${esc(val('name'))}${val('uhid')?' · UHID '+esc(val('uhid')):''} · ${esc(val('vdate'))}</p></div>
+${flags.length?`<div class="flags"><b>⚑ Flagged for doctor</b><div>${flags.map(esc).join(' &nbsp;|&nbsp; ')}</div></div>`:''}
+${body}<div class="ft">Patient self-reported intake (nurse-assisted) — to be reviewed by the treating clinician. Created by <strong>Dr Vidhu Khare</strong>.</div></body></html>`);
+  w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(e){}},400);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{build();const d=$('[data-k="vdate"]');if(!d.value)d.value=new Date().toISOString().slice(0,10);refresh();});
+</script>
+</body>
+</html>
